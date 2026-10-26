@@ -93,10 +93,10 @@ We plan to demonstrate our project on the raised platform in the classroom. All 
 
 | Milestone  | Functionality Achieved | Distribution of Work |
 | ---------- | ---------------------- | -------------------- |
-| Sprint #1  |                        |                      |
-| Sprint #2  |                        |                      |
-| MVP Demo   |                        |                      |
-| Final Demo |                        |                      |
+| Sprint #1  | 11/13                  |                      |
+| Sprint #2  | 11/20                  |                      |
+| MVP Demo   | 11/25                  |                      |
+| Final Demo | 12/4                   |                      |
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
