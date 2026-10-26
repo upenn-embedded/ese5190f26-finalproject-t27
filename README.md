@@ -17,10 +17,11 @@
 ## Final Project Proposal
 
 ### 1. Abstract
-
+Our project is a remote controlled rover that searches for people trapped inside collapsed or dangerous buildings. It uses a thermal camera to detect body heat, a microphone to hear voices or tapping, and an ultrasonic sensor to avoid walls and debris. When it finds someone, the onboard LCD shows “PERSON FOUND” and an alert is sent over Wi-Fi to the operator’s phone.
 ### 2. Motivation
-
+After an earthquake or building collapse, trapped survivors have the best chance of living if they are found within the first few hours, but the area is often too unstable for rescuers to enter safely. Picture a firefighter outside a collapsed apartment building who sends our rover through a gap in the rubble, where it detects a body and faint tapping in a back room so the team knows exactly where to dig. Our goal is a low cost scout that goes in first so rescuers don’t have to risk their lives searching blind.
 ### 3. System Block Diagram
+<img width="2400" height="1620" alt="image" src="https://github.com/user-attachments/assets/ce4b3363-2567-45c9-8299-5923f9f1ac89" />
 
 ### 4. Design Sketches
 
