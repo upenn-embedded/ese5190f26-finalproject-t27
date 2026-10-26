@@ -56,12 +56,16 @@ After an earthquake or building collapse, trapped survivors have the best chance
 
 **5.2 Functionality**
 
-| ID     | Description                                                                                                                                                                                                              |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SRS-01 | The IMU 3-axis acceleration will be measured with 16-bit depth every 100 milliseconds +/-10 milliseconds                                                                                                                 |
-| SRS-02 | The distance sensor shall operate and report values at least every .5 seconds.                                                                                                                                           |
-| SRS-03 | Upon non-nominal distance detected (i.e., the trap mechanism has changed at least 10 cm from the nominal range), the system shall be able to detect the change and alert the user in a timely manner (within 5 seconds). |
-| SRS-04 | Upon a request from the user, the system shall get an image from the internal camera and upload the image to the user system within 10s.                                                                                 |
+| ID | Description |
+|---|---|
+| SRS-01 | The rover shall receive directional commands (forward, backward, left, right, stop) over Wi-Fi and translate them into motor direction and PWM signals. |
+| SRS-02 | The rover shall periodically read the AMG8833 thermal camera over I2C and detect potential human heat signatures based on a predefined temperature threshold. |
+| SRS-03 | The rover shall measure the distance to obstacles using the HC-SR04 ultrasonic sensor and automatically stop forward movement when an obstacle is detected within a predefined distance. |
+| SRS-04 | The rover shall sample the MAX4466 microphone output using ADC and detect sounds exceeding a predefined amplitude threshold. |
+| SRS-05 | The rover shall display "PERSON FOUND" on the ST7735 LCD when a potential human heat signature or qualifying sound is detected, and display its operating state otherwise. |
+| SRS-06 | The rover shall transmit sensor readings and detection alerts to a connected phone or laptop over Wi-Fi using the ESP32. |
+| SRS-07 | The rover shall use hardware timers and interrupts for ultrasonic pulse measurement, motor PWM generation, and periodic sensor updates while maintaining responsiveness to remote-control commands. |
+
 
 ### 6. Hardware Requirements Specification (HRS)
 
@@ -96,12 +100,18 @@ After an earthquake or building collapse, trapped survivors have the best chance
 
 **6.2 Functionality**
 
-| ID     | Description                                                                                                                        |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| HRS-01 | A distance sensor shall be used for obstacle detection. The sensor shall detect obstacles at a maximum distance of at least 10 cm. |
-| HRS-02 | A noisemaker shall be inside the trap with a strength of at least 55 dB.                                                           |
-| HRS-03 | An electronic motor shall be used to reset the trap remotely and have a torque of 40 Nm in order to reset the trap mechanism.      |
-| HRS-04 | A camera sensor shall be used to capture images of the trap interior. The resolution shall be at least 480p.                       |
+
+| ID | Description |
+|---|---|
+| HRS-01 | The rover shall use an ATmega328PB microcontroller as its primary controller, interfacing with peripherals through ADC, GPIO, I2C, SPI, UART, and PWM. |
+| HRS-02 | The rover shall incorporate an AMG8833 8x8 thermal camera powered by a regulated 3.3V supply and connected to the ATmega328PB via I2C. |
+| HRS-03 | The rover shall incorporate an HC-SR04 ultrasonic distance sensor for forward obstacle detection. |
+| HRS-04 | The rover shall incorporate a MAX4466 microphone amplifier that provides an analog audio signal to the ATmega328PB ADC. |
+| HRS-05 | The rover shall use two independently controlled DC gear motors driven by a TB6612FNG motor driver to support forward movement, reverse movement, and differential steering. |
+| HRS-06 | The rover shall incorporate an ST7735 TFT LCD connected to the ATmega328PB via SPI for displaying detection alerts and operating status. |
+| HRS-07 | The rover shall incorporate a Feather ESP32 connected to the ATmega328PB via UART to provide Wi-Fi communication with a phone or laptop. |
+| HRS-08 | The rover shall use a rechargeable USB power bank with USB-C PD to supply nominal 9V motor power and regulated 5V and 3.3V rails for the appropriate electronic components. |
+| HRS-09 | The rover shall securely mount all electronics, sensors, and motors to a mobile chassis, with the thermal camera, ultrasonic sensor, and microphone facing forward and the LCD visible to onlookers. |
 
 ### 7. Bill of Materials (BOM)
 
