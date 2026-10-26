@@ -29,18 +29,31 @@ After an earthquake or building collapse, trapped survivors have the best chance
 
 ### 5. Software Requirements Specification (SRS)
 - RC: rover shall receive directional commands from a phone/laptop over Wi-Fi through the ESP32. The ATmega328PB shall translate commands into motor direction and PWM signals.
+
         - Validation: Send commands via device and verify that vehicle moves as intended
+
 - Thermal Detection: Rover will periodically read temperature from AMG8833 thermal camera over I2C and identify potential human heat signatures
+
         - Validation: Show warm object within camera's field of view and verify that rover detects its signature
+
 - Obstacle detection: Rover shall measure distance to nearby obstacles using HC-SR04 US and automatically stop motors when obstacle is detected within a given distance
+
         - Validation: Drive vehicle forwards and verify that it stops before making contact with preset obstacle
+        
 - Sound detection: rover shall sample microphone's analog output using ADC and identify sounds exceeding a preset amplitude
+
         - Validation: play sounds at different amplitudes and verify system correctly identifies those exceeding our threshold
+
 - LCD Feedback: upon detecting a potential human heat signature or sound, rover shall display "PERSON FOUND" on the ST7735 LCD using SPI. LCD display will also display rover's current state when no person has been found:
+
         - Validation: simulate people and check whether LCD shows corresponding messages
+
 - Wireless Telemetry: Rover shall transmit sensor readings and detection alerts to a phone/laptop over Wi-Fi using the ESP32.
+        
         - Validation: verify that sensor readings and detections appear on connected device
+
 - Timer and Interrupt Handling: Rover shall use hardware timers and interrupts to measure ultrasonic echo pulses, generate PWM signals for motor and periodically check sensor updates whilst not impeding upon the responsiveness of the rover
+
         - Validation: Verify rover continues operating as intended (responding to movement directions) while collecting sensor data
 
 **5.1 Definitions, Abbreviations**
@@ -59,20 +72,35 @@ After an earthquake or building collapse, trapped survivors have the best chance
 
 ### 6. Hardware Requirements Specification (HRS)
 - MCU: Rover will use ATmega328PB as primary controller, interfacing with sensors via ADC, GPIO, I2C, SPI, UART, PWM
+
         - Validation: verify communication with each peripheral and signals via firmware testing or logic analyzer
+
 - Thermal Imaging: Rover shall incorporate an AMG8833 8x8 thermal camera connected via I2C, operating from regulated 3.3V PSU
+
         - Validation: Read camera's 54 temperature measurement values and verify they change when warm object enters its FOV
+
 - Distance and Audio Sensing: Rover shall integrate an HC-SR04 us for distance measurement and a MAX4466 microphone amplifier for analog audio sensing
+
         - Validation: Compare ultrasonic measurements against known distaces and microphone ADC readings against known volumes/sounds.
+
 - Motor Drive System: The roveer shall use two independently controlled DC gear motors driven by a TB6612FNG motor driver, enabling differential steering through PWM and direction-control signals
+
         - Validation: Verify each direction of movement for each motor (forwards & backwards) and measure PWM signals at diferent speed settings. 
+
 - Display Interface: rover shall incorporate an ST7735 TFT LCD connected to ATmega328PB via SPI to provide visual feedback aabout detection events & operating status:
+
         - Validation: check that chosen text appears upon certain events ocurring -- and that the text is legible
+
 - Wireless Communication: Rover shall include a Feather ESP32 connected via UART to ATMega328PB, allowing for Wi-Fi conection for RC and telemetry
+
         - Validation: Establish connection to Wi-Fi device (phone/laptop) and verify correct communication with ESP32 and ATmega328PB
+
 - Power Distribution: Rover shall be powered by a rechargeable USB power bank with a USB-C PD providing nominal 9V supply for motors, regulated 5V for MCU and compatible peripherals, and regulated 3.3V rail for low-voltage components.
+
         - Validation: Measure each supply rail under idle and motor-load conditions and verify voltages fall within operating tolerances of each component
+
 - Mechanical Integration: Rover shall mount all electronics, sensors, and motors on a mobile chassis. Thermal camera, US and microphone will be oriented forwards and LCD shall be visible to onlookers.
+
         - Validation: Inspect component mounting to verify stability, confirm sensors are unobstructed and that rover can drive forwards & backwards as well as turn without components falling off. 
 
 **6.1 Definitions, Abbreviations**
