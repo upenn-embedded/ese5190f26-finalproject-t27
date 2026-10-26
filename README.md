@@ -21,6 +21,7 @@ Our project is a remote controlled rover that searches for people trapped inside
 ### 2. Motivation
 After an earthquake or building collapse, trapped survivors have the best chance of living if they are found within the first few hours, but the area is often too unstable for rescuers to enter safely. Picture a firefighter outside a collapsed apartment building who sends our rover through a gap in the rubble, where it detects a body and faint tapping in a back room so the team knows exactly where to dig. Our goal is a low cost scout that goes in first so rescuers don’t have to risk their lives searching blind.
 ### 3. System Block Diagram
+![Diagram](Diagram.png)
 <img width="2400" height="1620" alt="image" src="https://github.com/user-attachments/assets/ce4b3363-2567-45c9-8299-5923f9f1ac89" />
 
 ### 4. Design Sketches
@@ -150,12 +151,13 @@ We plan to demonstrate our project on the raised platform in the classroom. All 
 
 ### 9. Sprint Planning
 
-| Milestone  | Functionality Achieved | Distribution of Work |
-| ---------- | ---------------------- | -------------------- |
-| Sprint #1  | 11/13                  |                      |
-| Sprint #2  | 11/20                  |                      |
-| MVP Demo   | 11/25                  |                      |
-| Final Demo | 12/4                   |                      |
+| Milestone | Functionality Achieved | Distribution of Work |
+|---|---|---|
+| Sprint #1 (11/13) | HRS-01 through HRS-08: Individual hardware components tested and operational. | Daniel: HRS-01, HRS-05; Yen-Chang: HRS-02, HRS-03, HRS-04, HRS-06; Nikhil: HRS-07, HRS-08. |
+| Sprint #2 (11/20) | SRS-01 through SRS-07: Software functionality implemented and integrated. | Daniel: SRS-01, SRS-03, SRS-07; Yen-Chang: SRS-02, SRS-04, SRS-05; Nikhil: SRS-06. |
+| MVP Demo (11/25) | HRS-09 and SRS-01 through SRS-07: Integrated rover with core functionality demonstrated. | All members: Hardware assembly, integration, debugging, and testing. |
+| Final Demo (12/4) | All HRS and SRS requirements validated; final rover demonstration. | All members: Final validation, documentation, and presentation. |
+
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
