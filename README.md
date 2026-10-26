@@ -56,7 +56,38 @@ Here, you will define any special terms, acronyms, or abbreviations you plan to 
 
 ### 7. Bill of Materials (BOM)
 
+**Component 1**: Main Processor ATmega328PB Xplained Mini
+
+purpose of the device: To process all data acquired from input sources, make decisions, and control output actuators and the LCD
+
+**Component 2**: USB Type-C Power Delivery Dummy Breakout, AMS1117-3.3
+
+purpose of the device: To convert power from the power bank and provide miscellaneous required voltages
+
+**Component 3**: Grid-EYE Infrared Array Breakout (AMG-8833)
+
+purpose of the device: An 8x8 infrared thermal sensor array that measures 64 individual temperature points to capture infrared signals from the surroundings, form an IR image, and detect a living body
+
+**Component 4**:  Electret Microphone Amplifier (MAX4466 AMP)
+
+purpose of the device: An electret microphone with a MAX4466 low-noise, micropower operational amplifier used to capture ambient audio signals
+
+**Component 5**:  Ultrasonic Distance Sensor (HC-SR04)
+
+purpose of the device: A non-contact ultrasonic distance measurement module used to detect the distance of obstacles in front of our RC car
+
+**Component 6**:  Motor Driver (TB6612FNG)
+
+purpose of the device: A dual-channel MOSFET H-bridge motor driver IC used to control the direction and speed of two DC motors of our RC car
+
+**Component 7**:  Feather ESP32
+
+purpose of the device: To provide Wi-Fi communication between mobile phone and the ATMega328PB microprocessor
+
+
 ### 8. Final Demo Goals
+
+We plan to demonstrate our project on the raised platform in the classroom. All of our devices will be mounted on an RC model car, which has a surface area comparable to an 11-inch iPad. We will control the car and receive the data from it via a mobile phone. A variety of functions integrated into the car will be demonstrated. We will place obstacles in front of the car along with a human body for detection. The sound of the environment will be picked and transmitted to the mobile phone. A human body will be used as a heat source for thermal detection.
 
 ### 9. Sprint Planning
 
