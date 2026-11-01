@@ -115,6 +115,8 @@ After an earthquake or building collapse, trapped survivors have the best chance
 
 ### 7. Bill of Materials (BOM)
 
+[Google Sheets](https://docs.google.com/spreadsheets/d/19bleuvpClf89hPwmkpFZTJIC-TqN11TJ/edit?usp=sharing&ouid=103657767060615226477&rtpof=true&sd=true)
+
 **Component 1**: Main Processor ATmega328PB Xplained Mini
 
 purpose of the device: To process all data acquired from input sources, make decisions, and control output actuators and the LCD
