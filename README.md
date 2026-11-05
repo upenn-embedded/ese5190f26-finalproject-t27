@@ -10,7 +10,7 @@
 | Nikhil Sheth     | nsheth1@engineering.upenn.edu  |
 | Daniel Price     | daprice@engineering.upenn.edu  |
 
-**GitHub Repository URL: [git@github.com:upenn-embedded/ese5190f26-finalproject-t27.git](git@github.com:upenn-embedded/ese5190f26-finalproject-t27.git)**
+**GitHub Repository URL: [https://github.com/upenn-embedded/ese5190f26-finalproject-t27.git](https://github.com/upenn-embedded/ese5190f26-finalproject-t27.git)**
 
 **GitHub Pages Website URL:** [for final submission]*
 
