@@ -165,10 +165,17 @@ We plan to demonstrate our project on the raised platform in the classroom. All 
 ## Sprint Review #1
 
 ### Last week's progress
+1.Complete ultrasonic sensor hardware and firmware
+2.Complete microphone module hardware and firmware
+3.Complete LCD setup and display pattern
 
 ### Current state of project
+Complete 2/3 sensor modules and basic display setup. Waiting for arrival of other parts.
 
 ### Next week's plan
+1.Complete PWM motor control hardware and firmware
+2.Complete thermal sensor module hardware and firmware
+3.Complete power module
 
 ## Sprint Review #2
 
