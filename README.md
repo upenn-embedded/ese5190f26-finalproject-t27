@@ -17,36 +17,44 @@
 ## Final Project Proposal
 
 ### 1. Abstract
+
 Our project is a remote controlled rover that searches for people trapped inside collapsed or dangerous buildings. It uses a thermal camera to detect body heat, a microphone to hear voices or tapping, and an ultrasonic sensor to avoid walls and debris. When it finds someone, the onboard LCD shows “PERSON FOUND” and an alert is sent over Wi-Fi to the operator’s phone.
+
 ### 2. Motivation
+
 After an earthquake or building collapse, trapped survivors have the best chance of living if they are found within the first few hours, but the area is often too unstable for rescuers to enter safely. Picture a firefighter outside a collapsed apartment building who sends our rover through a gap in the rubble, where it detects a body and faint tapping in a back room so the team knows exactly where to dig. Our goal is a low cost scout that goes in first so rescuers don’t have to risk their lives searching blind.
+
 ### 3. System Block Diagram
+
 ![Diagram](Diagram.png)
 
 ### 4. Design Sketches
+
 *Sketches were initially drawn by hand and then given to generative AI to improve, in addition to detailed description of how rover functions, and will look.*
 ![Sketch](Design_Sketch.png)
 
 ### 5. Software Requirements Specification (SRS)
+
 - **Remote Control (RC):** Rover shall receive directional commands from a phone/laptop over Wi-Fi through the ESP32. The ATmega328PB shall translate commands into motor direction and PWM signals.
+
   - **Validation:** Send commands from a connected device and verify that the vehicle moves as intended.
-
 - **Thermal Detection:** Rover shall periodically read temperature data from the AMG8833 thermal camera over I2C and identify potential human heat signatures.
+
   - **Validation:** Place a warm object within the camera's field of view and verify that the rover detects its heat signature.
-
 - **Obstacle Detection:** Rover shall measure distance to nearby obstacles using the HC-SR04 ultrasonic sensor and automatically stop the motors when an obstacle is detected within a specified distance.
+
   - **Validation:** Drive the vehicle forward and verify that it stops before making contact with an obstacle placed at a known distance.
-
 - **Sound Detection:** Rover shall sample the microphone's analog output using ADC and identify sounds exceeding a preset amplitude threshold.
+
   - **Validation:** Play sounds at different amplitudes and verify that the system correctly identifies those exceeding the specified threshold.
-
 - **LCD Feedback:** Upon detecting a potential human heat signature or sound, the rover shall display "PERSON FOUND" on the ST7735 LCD using SPI. The LCD shall also display the rover's current operating state when no person has been detected.
+
   - **Validation:** Simulate detection events and verify that the LCD displays the corresponding messages.
-
 - **Wireless Telemetry:** Rover shall transmit sensor readings and detection alerts to a phone/laptop over Wi-Fi using the ESP32.
-  - **Validation:** Verify that sensor readings and detection alerts appear correctly on the connected device.
 
+  - **Validation:** Verify that sensor readings and detection alerts appear correctly on the connected device.
 - **Timer and Interrupt Handling:** Rover shall use hardware timers and interrupts to measure ultrasonic echo pulses, generate PWM signals for motor control, and periodically update sensor readings without compromising the rover's responsiveness.
+
   - **Validation:** Verify that the rover continues responding to directional commands as intended while simultaneously collecting sensor data.
 
 **5.1 Definitions, Abbreviations**
@@ -56,41 +64,41 @@ After an earthquake or building collapse, trapped survivors have the best chance
 
 **5.2 Functionality**
 
-| ID | Description |
-|---|---|
-| SRS-01 | The rover shall receive directional commands (forward, backward, left, right, stop) over Wi-Fi and translate them into motor direction and PWM signals. |
-| SRS-02 | The rover shall periodically read the AMG8833 thermal camera over I2C and detect potential human heat signatures based on a predefined temperature threshold. |
-| SRS-03 | The rover shall measure the distance to obstacles using the HC-SR04 ultrasonic sensor and automatically stop forward movement when an obstacle is detected within a predefined distance. |
-| SRS-04 | The rover shall sample the MAX4466 microphone output using ADC and detect sounds exceeding a predefined amplitude threshold. |
-| SRS-05 | The rover shall display "PERSON FOUND" on the ST7735 LCD when a potential human heat signature or qualifying sound is detected, and display its operating state otherwise. |
-| SRS-06 | The rover shall transmit sensor readings and detection alerts to a connected phone or laptop over Wi-Fi using the ESP32. |
+| ID     | Description                                                                                                                                                                                         |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SRS-01 | The rover shall receive directional commands (forward, backward, left, right, stop) over Wi-Fi and translate them into motor direction and PWM signals.                                             |
+| SRS-02 | The rover shall periodically read the AMG8833 thermal camera over I2C and detect potential human heat signatures based on a predefined temperature threshold.                                       |
+| SRS-03 | The rover shall measure the distance to obstacles using the HC-SR04 ultrasonic sensor and automatically stop forward movement when an obstacle is detected within a predefined distance.            |
+| SRS-04 | The rover shall sample the MAX4466 microphone output using ADC and detect sounds exceeding a predefined amplitude threshold.                                                                        |
+| SRS-05 | The rover shall display "PERSON FOUND" on the ST7735 LCD when a potential human heat signature or qualifying sound is detected, and display its operating state otherwise.                          |
+| SRS-06 | The rover shall transmit sensor readings and detection alerts to a connected phone or laptop over Wi-Fi using the ESP32.                                                                            |
 | SRS-07 | The rover shall use hardware timers and interrupts for ultrasonic pulse measurement, motor PWM generation, and periodic sensor updates while maintaining responsiveness to remote-control commands. |
-
 
 ### 6. Hardware Requirements Specification (HRS)
 
 - **MCU:** Rover will use ATmega328PB as the primary controller, interfacing with sensors via ADC, GPIO, I2C, SPI, UART, and PWM.
+
   - **Validation:** Verify communication with each peripheral and signals via firmware testing or a logic analyzer.
-
 - **Thermal Imaging:** Rover shall incorporate an AMG8833 8x8 thermal camera connected via I2C, operating from a regulated 3.3V PSU.
+
   - **Validation:** Read the camera's 64 temperature measurements and verify they change when a warm object enters its FOV.
-
 - **Distance and Audio Sensing:** Rover shall integrate an HC-SR04 ultrasonic sensor for distance measurement and a MAX4466 microphone amplifier for analog audio sensing.
+
   - **Validation:** Compare ultrasonic measurements against known distances and microphone ADC readings against known volumes/sounds.
-
 - **Motor Drive System:** The rover shall use two independently controlled DC gear motors driven by a TB6612FNG motor driver, enabling differential steering through PWM and direction-control signals.
+
   - **Validation:** Verify each direction of movement for each motor (forward and backward) and measure PWM signals at different speed settings.
-
 - **Display Interface:** Rover shall incorporate an ST7735 TFT LCD connected to ATmega328PB via SPI to provide visual feedback about detection events and operating status.
+
   - **Validation:** Check that the appropriate text appears when corresponding events occur and that the text is legible.
-
 - **Wireless Communication:** Rover shall include a Feather ESP32 connected via UART to ATmega328PB, allowing for Wi-Fi communication for remote control and telemetry.
+
   - **Validation:** Establish a connection to a Wi-Fi device (phone/laptop) and verify correct communication between ESP32 and ATmega328PB.
-
 - **Power Distribution:** Rover shall be powered by a rechargeable USB power bank with USB-C PD providing a nominal 9V supply for motors, regulated 5V for MCU and compatible peripherals, and a regulated 3.3V rail for low-voltage components.
-  - **Validation:** Measure each supply rail under idle and motor-load conditions and verify voltages fall within the operating tolerances of each component.
 
+  - **Validation:** Measure each supply rail under idle and motor-load conditions and verify voltages fall within the operating tolerances of each component.
 - **Mechanical Integration:** Rover shall mount all electronics, sensors, and motors on a mobile chassis. The thermal camera, ultrasonic sensor, and microphone will be oriented forward, and the LCD shall be visible to onlookers.
+
   - **Validation:** Inspect component mounting to verify stability, confirm sensors are unobstructed, and verify that the rover can drive forward, backward, and turn without components falling off.
 
 **6.1 Definitions, Abbreviations**
@@ -100,17 +108,16 @@ After an earthquake or building collapse, trapped survivors have the best chance
 
 **6.2 Functionality**
 
-
-| ID | Description |
-|---|---|
-| HRS-01 | The rover shall use an ATmega328PB microcontroller as its primary controller, interfacing with peripherals through ADC, GPIO, I2C, SPI, UART, and PWM. |
-| HRS-02 | The rover shall incorporate an AMG8833 8x8 thermal camera powered by a regulated 3.3V supply and connected to the ATmega328PB via I2C. |
-| HRS-03 | The rover shall incorporate an HC-SR04 ultrasonic distance sensor for forward obstacle detection. |
-| HRS-04 | The rover shall incorporate a MAX4466 microphone amplifier that provides an analog audio signal to the ATmega328PB ADC. |
-| HRS-05 | The rover shall use two independently controlled DC gear motors driven by a TB6612FNG motor driver to support forward movement, reverse movement, and differential steering. |
-| HRS-06 | The rover shall incorporate an ST7735 TFT LCD connected to the ATmega328PB via SPI for displaying detection alerts and operating status. |
-| HRS-07 | The rover shall incorporate a Feather ESP32 connected to the ATmega328PB via UART to provide Wi-Fi communication with a phone or laptop. |
-| HRS-08 | The rover shall use a rechargeable USB power bank with USB-C PD to supply nominal 9V motor power and regulated 5V and 3.3V rails for the appropriate electronic components. |
+| ID     | Description                                                                                                                                                                                          |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HRS-01 | The rover shall use an ATmega328PB microcontroller as its primary controller, interfacing with peripherals through ADC, GPIO, I2C, SPI, UART, and PWM.                                               |
+| HRS-02 | The rover shall incorporate an AMG8833 8x8 thermal camera powered by a regulated 3.3V supply and connected to the ATmega328PB via I2C.                                                               |
+| HRS-03 | The rover shall incorporate an HC-SR04 ultrasonic distance sensor for forward obstacle detection.                                                                                                    |
+| HRS-04 | The rover shall incorporate a MAX4466 microphone amplifier that provides an analog audio signal to the ATmega328PB ADC.                                                                              |
+| HRS-05 | The rover shall use two independently controlled DC gear motors driven by a TB6612FNG motor driver to support forward movement, reverse movement, and differential steering.                         |
+| HRS-06 | The rover shall incorporate an ST7735 TFT LCD connected to the ATmega328PB via SPI for displaying detection alerts and operating status.                                                             |
+| HRS-07 | The rover shall incorporate a Feather ESP32 connected to the ATmega328PB via UART to provide Wi-Fi communication with a phone or laptop.                                                             |
+| HRS-08 | The rover shall use a rechargeable USB power bank with USB-C PD to supply nominal 9V motor power and regulated 5V and 3.3V rails for the appropriate electronic components.                          |
 | HRS-09 | The rover shall securely mount all electronics, sensors, and motors to a mobile chassis, with the thermal camera, ultrasonic sensor, and microphone facing forward and the LCD visible to onlookers. |
 
 ### 7. Bill of Materials (BOM)
@@ -145,37 +152,38 @@ purpose of the device: A dual-channel MOSFET H-bridge motor driver IC used to co
 
 purpose of the device: To provide Wi-Fi communication between mobile phone and the ATMega328PB microprocessor
 
-
 ### 8. Final Demo Goals
 
 We plan to demonstrate our project on the raised platform in the classroom. All of our devices will be mounted on an RC model car, which has a surface area comparable to an 11-inch iPad. We will control the car and receive the data from it via a mobile phone. A variety of functions integrated into the car will be demonstrated. We will place obstacles in front of the car along with a human body for detection. The sound of the environment will be picked and transmitted to the mobile phone. A human body will be used as a heat source for thermal detection.
 
 ### 9. Sprint Planning
 
-| Milestone | Functionality Achieved | Distribution of Work |
-|---|---|---|
-| Sprint #1 (11/13) | HRS-01 through HRS-08: Individual hardware components tested and operational. | Daniel: HRS-01, HRS-05; Yen-Chang: HRS-02, HRS-03, HRS-04, HRS-06; Nikhil: HRS-07, HRS-08. |
-| Sprint #2 (11/20) | SRS-01 through SRS-07: Software functionality implemented and integrated. | Daniel: SRS-01, SRS-03, SRS-07; Yen-Chang: SRS-02, SRS-04, SRS-05; Nikhil: SRS-06. |
-| MVP Demo (11/25) | HRS-09 and SRS-01 through SRS-07: Integrated rover with core functionality demonstrated. | All members: Hardware assembly, integration, debugging, and testing. |
-| Final Demo (12/4) | All HRS and SRS requirements validated; final rover demonstration. | All members: Final validation, documentation, and presentation. |
-
+| Milestone         | Functionality Achieved                                                                   | Distribution of Work                                                                       |
+| ----------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Sprint #1 (11/13) | HRS-01 through HRS-08: Individual hardware components tested and operational.            | Daniel: HRS-01, HRS-05; Yen-Chang: HRS-02, HRS-03, HRS-04, HRS-06; Nikhil: HRS-07, HRS-08. |
+| Sprint #2 (11/20) | SRS-01 through SRS-07: Software functionality implemented and integrated.                | Daniel: SRS-01, SRS-03, SRS-07; Yen-Chang: SRS-02, SRS-04, SRS-05; Nikhil: SRS-06.         |
+| MVP Demo (11/25)  | HRS-09 and SRS-01 through SRS-07: Integrated rover with core functionality demonstrated. | All members: Hardware assembly, integration, debugging, and testing.                       |
+| Final Demo (12/4) | All HRS and SRS requirements validated; final rover demonstration.                       | All members: Final validation, documentation, and presentation.                            |
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
 ## Sprint Review #1
 
 ### Last week's progress
-1.Complete ultrasonic sensor hardware and firmware
-2.Complete microphone module hardware and firmware
-3.Complete LCD setup and display pattern
+
+1.Complete ultrasonic sensor hardware and firmware(HRS-03, SRS-03)
+2.Complete microphone module hardware and firmware(HRS-04, SRS-04)
+3.Complete LCD setup and display pattern(HRS-01, HRS-06, SRS-05)
 
 ### Current state of project
+
 Complete 2/3 sensor modules and basic display setup. Waiting for arrival of other parts.
 
 ### Next week's plan
-1.Complete PWM motor control hardware and firmware
-2.Complete thermal sensor module hardware and firmware
-3.Complete power module
+
+1.Complete PWM motor control hardware and firmware (HRS-05, SRS-07)
+2.Complete thermal sensor module hardware and firmware (HRS-02, SRS-02)
+3.Complete power module (HRS-08)
 
 ## Sprint Review #2
 
