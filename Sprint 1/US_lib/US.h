@@ -13,6 +13,13 @@
 #define set(port, pin)    ((port) |= (1 << (pin)))
 #define clear(port, pin)  ((port) &= ~(1 << (pin)))
 
+typedef enum {
+    US_idle,
+    US_waiting,
+    US_cooldown,
+    US_timeout    
+}US_status;
+
 void US_init(void);
 void US_process(void);
 void US_getdistance(int *dis_cm);

@@ -1,18 +1,10 @@
-#include "US.h"
-
-
 /*
  * Created: 11/11/2026
  * Author: Yen-Chang Lee
  * Function: For ultrasonic sensor US-100
 */
 
-typedef enum US_status {
-    US_idle,
-    US_waiting,
-    US_cooldown,
-    US_timeout    
-};
+#include "US.h"
 
 static volatile enum US_status sensor_stat = US_idle;
 static volatile uint16_t sensor_start_time = 0;
