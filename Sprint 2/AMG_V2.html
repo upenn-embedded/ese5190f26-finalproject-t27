@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMG8833 8×8 Thermal Camera Monitor (Binary + XOR Checksum)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    h1 {
+      margin: 0 0 16px 0;
+      font-size: 1.45rem;
+      letter-spacing: 0.5px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      background: var(--panel);
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 1060px;
+    }
+    button {
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    #btnConnect { background: #0284c7; color: #fff; }
+    #btnConnect:hover { background: #0369a1; }
+    #btnDisconnect { background: #dc2626; color: #fff; display: none; }
+    #btnDisconnect:hover { background: #b91c1c; }
+    #btnExportCsv { background: #10b981; color: #022c22; }
+    #btnExportCsv:hover { background: #059669; color: #fff; }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    input[type="number"], select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    input[type="number"] { width: 64px; }
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 20px;
+      width: 100%;
+      max-width: 1060px;
+    }
+    @media (max-width: 860px) {
+      .main-layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .heatmap-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .viewport-box {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      background: #020617;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    #thermalCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      pointer-events: none;
+    }
+    .grid-overlay.raw-mode {
+      gap: 3px;
+      padding: 4px;
+      background: #020617;
+    }
+    .cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      user-select: none;
+    }
+    .grid-overlay.raw-mode .cell {
+      border-radius: 4px;
+    }
+    .colorbar-container {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 14px;
+    }
+    .colorbar {
+      height: 14px;
+      border-radius: 7px;
+      background: linear-gradient(to right,
+        hsl(240, 100%, 50%),
+        hsl(180, 100%, 50%),
+        hsl(120, 100%, 45%),
+        hsl(60, 100%, 50%),
+        hsl(0, 100%, 50%)
+      );
+      border: 1px solid var(--border);
+    }
+    .colorbar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .stat-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-value { font-size: 1.05rem; font-weight: 700; margin-top: 2px; color: var(--accent); }
+    #logBox {
+      width: 100%;
+      height: 270px;
+      background: #020617;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.76rem;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AMG8833 8×8 Thermal Camera Monitor (Binary + XOR Checksum)</h1>
+
+  <div class="toolbar">
+    <button id="btnConnect">Connect Serial (COM4)</button>
+    <button id="btnDisconnect">Disconnect</button>
+
+    <div class="control-group">
+      <label for="baudSelect">Baud:</label>
+      <select id="baudSelect">
+        <option value="9600" selected>9600</option>
+        <option value="115200">115200</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="renderMode">Display Mode:</label>
+      <select id="renderMode">
+        <option value="smooth32" selected>Bilinear (32×32)</option>
+        <option value="smooth64">Bilinear (64×64)</option>
+        <option value="raw">Raw 8×8 Grid</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="minTemp">Min (Blue °C):</label>
+      <input type="number" id="minTemp" value="22" step="0.5" />
+    </div>
+
+    <div class="control-group">
+      <label for="maxTemp">Max (Red °C):</label>
+      <input type="number" id="maxTemp" value="32" step="0.5" />
+    </div>
+
+    <div class="control-group">
+      <input type="checkbox" id="showValues" checked />
+      <label for="showValues">Show Values</label>
+    </div>
+
+    <div class="control-group">
+      <input type="checkbox" id="autoScale" />
+      <label for="autoScale">Auto Scale</label>
+    </div>
+
+    <button id="btnExportCsv" title="Download current 8×8 temperature array as CSV">Export CSV</button>
+  </div>
+
+  <div class="main-layout">
+    <div class="card heatmap-wrapper">
+      <div class="viewport-box">
+        <canvas id="thermalCanvas" width="512" height="512"></canvas>
+        <div class="grid-overlay" id="gridOverlay"></div>
+      </div>
+
+      <div class="colorbar-container">
+        <div class="colorbar"></div>
+        <div class="colorbar-labels">
+          <span id="labelMin">22.0 °C</span>
+          <span id="labelMid">27.0 °C</span>
+          <span id="labelMax">32.0 °C</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-label">Connection Status</div>
+          <div class="stat-value" id="statusText" style="color:#f87171;">Disconnected</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Thermistor Temp</div>
+          <div class="stat-value" id="thermText">-- °C</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Array Min / Max</div>
+          <div class="stat-value" id="rangeText">-- / --</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Valid Frames / CRC Errors</div>
+          <div class="stat-value" id="crcStatsText">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Header Test Float</div>
+          <div class="stat-value" id="testFloatText">--</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Latest Packet Checksum</div>
+          <div class="stat-value" id="lastCrcText">--</div>
+        </div>
+      </div>
+      <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">Packet Parser &amp; Checksum Verification Log:</div>
+      <div id="logBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("thermalCanvas");
+    const ctx = canvas.getContext("2d");
+    const gridOverlay = document.getElementById("gridOverlay");
+    const btnConnect = document.getElementById("btnConnect");
+    const btnDisconnect = document.getElementById("btnDisconnect");
+    const btnExportCsv = document.getElementById("btnExportCsv");
+    const baudSelect = document.getElementById("baudSelect");
+    const renderModeSelect = document.getElementById("renderMode");
+    const statusText = document.getElementById("statusText");
+    const thermText = document.getElementById("thermText");
+    const rangeText = document.getElementById("rangeText");
+    const crcStatsText = document.getElementById("crcStatsText");
+    const testFloatText = document.getElementById("testFloatText");
+    const lastCrcText = document.getElementById("lastCrcText");
+    const logBox = document.getElementById("logBox");
+    const minTempInput = document.getElementById("minTemp");
+    const maxTempInput = document.getElementById("maxTemp");
+    const showValuesCheckbox = document.getElementById("showValues");
+    const autoScaleCheckbox = document.getElementById("autoScale");
+    const labelMin = document.getElementById("labelMin");
+    const labelMid = document.getElementById("labelMid");
+    const labelMax = document.getElementById("labelMax");
+
+    let port = null;
+    let reader = null;
+    let keepReading = false;
+    let validFrames = 0;
+    let crcErrors = 0;
+    let latestThermistor = null;
+    let currentArray = new Array(64).fill(25.0);
+
+    let rxBuffer = [];
+
+    const cells = [];
+    for (let i = 0; i < 64; i++) {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      cell.textContent = "--";
+      gridOverlay.appendChild(cell);
+      cells.push(cell);
+    }
+
+    // Matches your MCU CRC_cal(): sequential byte-wise XOR checksum
+    function calcXorChecksum(bytes) {
+      let crc = 0x00;
+      for (let i = 0; i < bytes.length; i++) {
+        crc ^= bytes[i];
+      }
+      return crc & 0xFF;
+    }
+
+    function hslToRgb(h, s, l) {
+      s /= 100;
+      l /= 100;
+      const k = n => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return [Math.round(255 * f(0)), Math.round(255 * f(8)), Math.round(255 * f(4))];
+    }
+
+    function getTempColor(temp, minT, maxT) {
+      if (maxT <= minT) maxT = minT + 0.1;
+      let ratio = (temp - minT) / (maxT - minT);
+      ratio = Math.max(0, Math.min(1, ratio));
+      const hue = (1 - ratio) * 240;
+      const rgb = hslToRgb(hue, 95, 48);
+      return {
+        rgb,
+        css: `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`
+      };
+    }
+
+    function bilinearInterpolate8x8(src8x8, outSize) {
+      const dst = new Float32Array(outSize * outSize);
+      const scale = 7 / (outSize - 1);
+
+      for (let y = 0; y < outSize; y++) {
+        const gy = y * scale;
+        const y0 = Math.floor(gy);
+        const y1 = Math.min(y0 + 1, 7);
+        const wy = gy - y0;
+
+        for (let x = 0; x < outSize; x++) {
+          const gx = x * scale;
+          const x0 = Math.floor(gx);
+          const x1 = Math.min(x0 + 1, 7);
+          const wx = gx - x0;
+
+          const v00 = src8x8[y0 * 8 + x0];
+          const v10 = src8x8[y0 * 8 + x1];
+          const v01 = src8x8[y1 * 8 + x0];
+          const v11 = src8x8[y1 * 8 + x1];
+
+          const top = v00 * (1 - wx) + v10 * wx;
+          const bottom = v01 * (1 - wx) + v11 * wx;
+          dst[y * outSize + x] = top * (1 - wy) + bottom * wy;
+        }
+      }
+      return dst;
+    }
+
+    function updateColorbarLabels(minT, maxT) {
+      labelMin.textContent = `${minT.toFixed(1)} °C`;
+      labelMid.textContent = `${((minT + maxT) / 2).toFixed(1)} °C`;
+      labelMax.textContent = `${maxT.toFixed(1)} °C`;
+    }
+
+    function renderHeatmap(data64) {
+      currentArray = data64;
+      const arrMin = Math.min(...data64);
+      const arrMax = Math.max(...data64);
+      rangeText.textContent = `${arrMin.toFixed(2)} / ${arrMax.toFixed(2)}`;
+
+      let minT = parseFloat(minTempInput.value) || 22;
+      let maxT = parseFloat(maxTempInput.value) || 32;
+
+      if (autoScaleCheckbox.checked) {
+        minT = arrMin;
+        maxT = arrMax;
+        minTempInput.value = minT.toFixed(1);
+        maxTempInput.value = maxT.toFixed(1);
+      }
+
+      updateColorbarLabels(minT, maxT);
+      const mode = renderModeSelect.value;
+      const showText = showValuesCheckbox.checked;
+
+      if (mode === "raw") {
+        canvas.style.display = "none";
+        gridOverlay.classList.add("raw-mode");
+
+        for (let i = 0; i < 64; i++) {
+          const val = data64[i];
+          const color = getTempColor(val, minT, maxT);
+          cells[i].style.backgroundColor = color.css;
+          cells[i].textContent = showText ? val.toFixed(1) : "";
+        }
+      } else {
+        canvas.style.display = "block";
+        gridOverlay.classList.remove("raw-mode");
+
+        const gridDim = mode === "smooth64" ? 64 : 32;
+        const interpData = bilinearInterpolate8x8(data64, gridDim);
+
+        const offCanvas = document.createElement("canvas");
+        offCanvas.width = gridDim;
+        offCanvas.height = gridDim;
+        const offCtx = offCanvas.getContext("2d");
+        const imgData = offCtx.createImageData(gridDim, gridDim);
+
+        for (let i = 0; i < interpData.length; i++) {
+          const { rgb } = getTempColor(interpData[i], minT, maxT);
+          const idx = i * 4;
+          imgData.data[idx] = rgb[0];
+          imgData.data[idx + 1] = rgb[1];
+          imgData.data[idx + 2] = rgb[2];
+          imgData.data[idx + 3] = 255;
+        }
+        offCtx.putImageData(imgData, 0, 0);
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(offCanvas, 0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < 64; i++) {
+          cells[i].style.backgroundColor = "transparent";
+          cells[i].textContent = showText ? data64[i].toFixed(1) : "";
+        }
+      }
+    }
+
+    function appendLog(msg) {
+      logBox.textContent += msg + "\n";
+      if (logBox.textContent.length > 4500) {
+        logBox.textContent = logBox.textContent.slice(-2800);
+      }
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function indexOfSubarray(arr, sub, startIdx = 0) {
+      outer: for (let i = startIdx; i <= arr.length - sub.length; i++) {
+        for (let j = 0; j < sub.length; j++) {
+          if (arr[i + j] !== sub[j]) continue outer;
+        }
+        return i;
+      }
+      return -1;
+    }
+
+    // Packet layout:
+    // "AMG Data: XX.XX\n\r" (17 bytes) + [260 bytes payload] + [1 byte XOR checksum]
+    // Your MCU's CRC_cal(&pkt, sizeof(pkt)) XORs the 4-byte struct header + 260-byte payload.
+    const HEADER_BYTES = [0x41, 0x4D, 0x47, 0x20, 0x44, 0x61, 0x74, 0x61, 0x3A, 0x20]; // "AMG Data: "
+    const CRLF_BYTES   = [0x0A, 0x0D]; // "\n\r"
+    const TEST_SIG     = [0x7A, 0xB8, 0x11, 0x40]; // 2.276885f signature
+    const PACKET_LEN   = 261; // 4 + 256 + 1
+
+    function processBinaryBuffer() {
+      while (rxBuffer.length >= PACKET_LEN) {
+        const hdrIdx = indexOfSubarray(rxBuffer, HEADER_BYTES, 0);
+
+        if (hdrIdx !== -1) {
+          if (hdrIdx > 0) {
+            rxBuffer.splice(0, hdrIdx);
+          }
+
+          const eolIdx = indexOfSubarray(rxBuffer, CRLF_BYTES, HEADER_BYTES.length);
+          if (eolIdx === -1) {
+            if (rxBuffer.length > 32) {
+              rxBuffer.splice(0, HEADER_BYTES.length);
+              continue;
+            }
+            break;
+          }
+
+          const payloadStart = eolIdx + 2;
+          if (rxBuffer.length < payloadStart + PACKET_LEN) {
+            break;
+          }
+
+          const thermBytes = rxBuffer.slice(HEADER_BYTES.length, eolIdx);
+          const thermStr = String.fromCharCode(...thermBytes).trim();
+          const thermVal = parseFloat(thermStr);
+          if (!isNaN(thermVal)) {
+            latestThermistor = thermVal;
+            thermText.textContent = `${thermVal.toFixed(2)} °C`;
+          }
+
+          const payload260 = rxBuffer.slice(payloadStart, payloadStart + 260);
+          const receivedCrc = rxBuffer[payloadStart + 260];
+
+          rxBuffer.splice(0, payloadStart + PACKET_LEN);
+
+          handleDecodedPacket(payload260, receivedCrc, thermStr);
+        } else {
+          const sigIdx = indexOfSubarray(rxBuffer, TEST_SIG, 0);
+          if (sigIdx !== -1) {
+            if (sigIdx > 0) rxBuffer.splice(0, sigIdx);
+            if (rxBuffer.length < PACKET_LEN) break;
+
+            const payload260 = rxBuffer.slice(0, 260);
+            const receivedCrc = rxBuffer[260];
+            rxBuffer.splice(0, PACKET_LEN);
+
+            handleDecodedPacket(payload260, receivedCrc, "N/A");
+          } else {
+            if (rxBuffer.length > 16) {
+              rxBuffer.splice(0, rxBuffer.length - 16);
+            }
+            break;
+          }
+        }
+      }
+    }
+
+    function handleDecodedPacket(payload260, receivedCrc, thermStr) {
+      // Because your MCU sends &pkt.data (offset 4) after calling CRC_cal(&pkt, sizeof(pkt)),
+      // the 4-byte struct header (header[0] ^ header[1] ^ typeid ^ datalength) contributes a constant 0x0A XOR mask.
+      const STRUCT_HEADER_XOR_MASK = 0x00;
+      const computedCrc = calcXorChecksum(payload260) ^ STRUCT_HEADER_XOR_MASK;
+
+      const hexRecv = "0x" + receivedCrc.toString(16).toUpperCase().padStart(2, "0");
+      const hexCalc = "0x" + computedCrc.toString(16).toUpperCase().padStart(2, "0");
+
+      if (receivedCrc !== computedCrc) {
+        crcErrors++;
+        crcStatsText.textContent = `${validFrames} / ${crcErrors}`;
+        lastCrcText.textContent = `${hexRecv} (Err)`;
+        lastCrcText.style.color = "#f87171";
+        appendLog(`[Checksum Error] Received ${hexRecv} != Computed ${hexCalc} (Frame dropped)`);
+        return;
+      }
+
+      const u8 = new Uint8Array(payload260);
+      const view = new DataView(u8.buffer);
+
+      const testFloat = view.getFloat32(0, true);
+      testFloatText.textContent = testFloat.toFixed(6);
+
+      const pixels = new Array(64);
+      for (let i = 0; i < 64; i++) {
+        pixels[i] = view.getFloat32(4 + i * 4, true);
+      }
+
+      validFrames++;
+      crcStatsText.textContent = `${validFrames} / ${crcErrors}`;
+      lastCrcText.textContent = `${hexRecv} (OK)`;
+      lastCrcText.style.color = "#4ade80";
+
+      appendLog(`[Frame #${validFrames}] Therm: ${thermStr}°C | XOR: ${hexRecv} OK | Range: ${Math.min(...pixels).toFixed(2)}~${Math.max(...pixels).toFixed(2)}°C`);
+      renderHeatmap(pixels);
+    }
+
+    function exportCurrentToCsv() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const timestamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      const fileTag = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+
+      const rows = [];
+      rows.push(`# AMG8833 8x8 Thermal Array Export`);
+      rows.push(`# Timestamp,${timestamp}`);
+      rows.push(`# Thermistor (C),${latestThermistor !== null ? latestThermistor.toFixed(2) : "N/A"}`);
+      rows.push(`Row/Col,Col0,Col1,Col2,Col3,Col4,Col5,Col6,Col7`);
+
+      for (let r = 0; r < 8; r++) {
+        const rowVals = [];
+        for (let c = 0; c < 8; c++) {
+          rowVals.push(currentArray[r * 8 + c].toFixed(2));
+        }
+        rows.push(`Row${r},${rowVals.join(",")}`);
+      }
+
+      const csvContent = "\uFEFF" + rows.join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `AMG8833_${fileTag}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    renderHeatmap(currentArray);
+    [renderModeSelect, minTempInput, maxTempInput, showValuesCheckbox, autoScaleCheckbox].forEach(el => {
+      el.addEventListener("input", () => renderHeatmap(currentArray));
+    });
+    btnExportCsv.addEventListener("click", exportCurrentToCsv);
+
+    async function connectSerial() {
+      if (!("serial" in navigator)) {
+        alert("Web Serial API is not supported in this browser. Please use the latest Google Chrome or Microsoft Edge.");
+        return;
+      }
+
+      try {
+        const baudRate = parseInt(baudSelect.value, 10) || 9600;
+        port = await navigator.serial.requestPort();
+        await port.open({ baudRate });
+
+        statusText.textContent = `Connected (${baudRate})`;
+        statusText.style.color = "#4ade80";
+        btnConnect.style.display = "none";
+        btnDisconnect.style.display = "inline-block";
+        baudSelect.disabled = true;
+        keepReading = true;
+        rxBuffer = [];
+
+        reader = port.readable.getReader();
+
+        while (keepReading) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value && value.length > 0) {
+            for (let i = 0; i < value.length; i++) {
+              rxBuffer.push(value[i]);
+            }
+            processBinaryBuffer();
+          }
+        }
+
+        reader.releaseLock();
+      } catch (err) {
+        console.error(err);
+        alert("Serial connection failed: " + err.message);
+        resetUI();
+      }
+    }
+
+    async function disconnectSerial() {
+      keepReading = false;
+      if (reader) {
+        await reader.cancel().catch(() => {});
+      }
+      if (port) {
+        await port.close().catch(() => {});
+        port = null;
+      }
+      resetUI();
+    }
+
+    function resetUI() {
+      statusText.textContent = "Disconnected";
+      statusText.style.color = "#f87171";
+      btnConnect.style.display = "inline-block";
+      btnDisconnect.style.display = "none";
+      baudSelect.disabled = false;
+    }
+
+    btnConnect.addEventListener("click", connectSerial);
+    btnDisconnect.addEventListener("click", disconnectSerial);
+  </script>
+</body>
+</html>
