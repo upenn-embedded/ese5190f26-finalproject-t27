@@ -188,10 +188,17 @@ Complete 2/3 sensor modules and basic display setup. Waiting for arrival of othe
 ## Sprint Review #2
 
 ### Last week's progress
+1.Complete PWM motor control hardware and firmware for forward, reverse, left, right, and stop functionality (HRS-05, SRS-07)
+2.Complete AMG8833 thermal sensor hardware and firmware, including 8x8 thermal array readings over I2C (HRS-02, SRS-02)
+3.Complete and test the 3.3V power module for low-voltage components (HRS-08)
 
 ### Current state of project
+Complete all three sensor modules, motor control, LCD setup, and power module. Individual components are functional.
 
 ### Next week's plan
+1.Integrate thermal, ultrasonic, and microphone sensor firmware so all three sensors operate together on the rover
+2.Integrate sensor detection with motor control and LCD feedback, including obstacle stopping and "PERSON FOUND" alerts
+3.Assemble the components on the rover chassis and complete Wi-Fi control/telemetry for the MVP demonstration
 
 ## MVP Demo
 
