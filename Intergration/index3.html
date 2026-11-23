@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AMG8833 + US-100 + Jack Head Controller</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overscroll-behavior: none;
+    }
+    h1 {
+      margin: 4px 0 12px 0;
+      font-size: 1.15rem;
+      text-align: center;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      width: 100%;
+      max-width: 480px;
+      margin-bottom: 12px;
+    }
+    .viewport-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #020617;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    #thermalCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      pointer-events: none;
+    }
+    .grid-overlay.raw-mode {
+      gap: 2px;
+      padding: 3px;
+      background: #020617;
+    }
+    .cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.9);
+    }
+    .grid-overlay.raw-mode .cell { border-radius: 3px; }
+    .colorbar {
+      height: 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      background: linear-gradient(to right,
+        hsl(240, 100%, 50%),
+        hsl(180, 100%, 50%),
+        hsl(120, 100%, 45%),
+        hsl(60, 100%, 50%),
+        hsl(0, 100%, 50%)
+      );
+    }
+    .colorbar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ================= US-100 超音波距離顯示區 ================= */
+    .us-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .us-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .us-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+    }
+    .us-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #020617;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .us-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ef4444 0%, #f59e0b 35%, #10b981 100%);
+      transition: width 0.1s ease-out;
+    }
+
+    /* ================= Jack Head (Joystick) 控制區 ================= */
+    .joystick-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .joystick-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    .joy-readout {
+      font-family: "Consolas", monospace;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    .joystick-base {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #0f172a 45%, #020617 100%);
+      border: 2px solid #475569;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8);
+      touch-action: none;
+      user-select: none;
+    }
+    .joystick-base::before,
+    .joystick-base::after {
+      content: "";
+      position: absolute;
+      background: rgba(148, 163, 184, 0.2);
+      pointer-events: none;
+    }
+    .joystick-base::before { top: 50%; left: 10%; right: 10%; height: 1px; }
+    .joystick-base::after { left: 50%; top: 10%; bottom: 10%; width: 1px; }
+    .joystick-head {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #38bdf8, #0284c7);
+      border: 2px solid #bae6fd;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.6);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+    }
+    .joystick-head.active {
+      cursor: grabbing;
+      background: radial-gradient(circle at 35% 35%, #7dd3fc, #0369a1);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+    }
+
+    /* ================= 狀態與參數控制區 ================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-box {
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .stat-label { font-size: 0.7rem; color: var(--muted); }
+    .stat-value { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ctrl-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    input[type="number"], select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 0.8rem;
+    }
+    input[type="number"] { width: 54px; }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 8px;
+      background: #10b981;
+      color: #022c22;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>AMG8833 + US-100 + Jack Head Control</h1>
+
+  <!-- 1. AMG8833 8x8 熱像圖顯示區 -->
+  <div class="card">
+    <div class="viewport-box">
+      <canvas id="thermalCanvas" width="400" height="400"></canvas>
+      <div class="grid-overlay" id="gridOverlay"></div>
+    </div>
+    <div class="colorbar"></div>
+    <div class="colorbar-labels">
+      <span id="labelMin">22.0 °C</span>
+      <span id="labelMid">27.0 °C</span>
+      <span id="labelMax">32.0 °C</span>
+    </div>
+  </div>
+
+  <!-- 2. US-100 超音波距離顯示區 -->
+  <div class="card">
+    <div class="us-header">
+      <span class="us-title">US-100 Ultrasonic Distance</span>
+      <span class="us-value" id="usDistText">-- mm (0.0 cm)</span>
+    </div>
+    <div class="us-bar-bg">
+      <div class="us-bar-fill" id="usBarFill"></div>
+    </div>
+  </div>
+
+  <!-- 3. Jack Head 虛擬搖桿控制區 -->
+  <div class="card joystick-section">
+    <div class="joystick-header">
+      <span style="color:var(--muted); font-weight:600;">Jack Head Controller</span>
+      <span class="joy-readout" id="joyReadout">X: 0 | Y: 0</span>
+    </div>
+    <div class="joystick-base" id="joyBase">
+      <div class="joystick-head" id="joyHead"></div>
+    </div>
+  </div>
+
+  <!-- 4. WIFI_OUT_Data 封包狀態與設定 -->
+  <div class="card">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">WebSocket Status</div>
+        <div class="stat-value" id="wsStatus" style="color:#f87171;">Connecting...</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Array Min / Max (°C)</div>
+        <div class="stat-value" id="minMaxVal">-- / --</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">TypePkt / TotalPkt</div>
+        <div class="stat-value" id="pktSeqVal">0 / 0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Packet CRC (0x31)</div>
+        <div class="stat-value" id="crcStatusVal">--</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-item">
+        <label>Mode:</label>
+        <select id="renderMode">
+          <option value="smooth32" selected>Smooth (32×32)</option>
+          <option value="raw">Raw 8×8</option>
+        </select>
+      </div>
+      <div class="ctrl-item">
+        <label>Min:</label>
+        <input type="number" id="minTemp" value="22" step="0.5" />
+      </div>
+      <div class="ctrl-item">
+        <label>Max:</label>
+        <input type="number" id="maxTemp" value="32" step="0.5" />
+      </div>
+      <div class="ctrl-item">
+        <input type="checkbox" id="showValues" checked />
+        <label for="showValues">Numbers</label>
+      </div>
+      <div class="ctrl-item">
+        <input type="checkbox" id="autoScale" />
+        <label for="autoScale">Auto</label>
+      </div>
+    </div>
+
+    <button id="btnCsv">Export Frame (AMG8833 + US-100) CSV</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("thermalCanvas");
+    const ctx = canvas.getContext("2d");
+    const gridOverlay = document.getElementById("gridOverlay");
+    const wsStatus = document.getElementById("wsStatus");
+    const minMaxVal = document.getElementById("minMaxVal");
+    const pktSeqVal = document.getElementById("pktSeqVal");
+    const crcStatusVal = document.getElementById("crcStatusVal");
+    const usDistText = document.getElementById("usDistText");
+    const usBarFill = document.getElementById("usBarFill");
+    const renderMode = document.getElementById("renderMode");
+    const minTempInput = document.getElementById("minTemp");
+    const maxTempInput = document.getElementById("maxTemp");
+    const showValues = document.getElementById("showValues");
+    const autoScale = document.getElementById("autoScale");
+    const labelMin = document.getElementById("labelMin");
+    const labelMid = document.getElementById("labelMid");
+    const labelMax = document.getElementById("labelMax");
+
+    const joyBase = document.getElementById("joyBase");
+    const joyHead = document.getElementById("joyHead");
+    const joyReadout = document.getElementById("joyReadout");
+
+    let ws = null;
+    let latestUsDist = 0;
+    let latestTypePkt = 0;
+    let latestTotalPkt = 0;
+    let currentArray = new Array(64).fill(25.0);
+
+    const cells = [];
+    for (let i = 0; i < 64; i++) {
+      const div = document.createElement("div");
+      div.className = "cell";
+      div.textContent = "--";
+      gridOverlay.appendChild(div);
+      cells.push(div);
+    }
+
+    function hslToRgb(h, s, l) {
+      s /= 100; l /= 100;
+      const k = n => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return [Math.round(255 * f(0)), Math.round(255 * f(8)), Math.round(255 * f(4))];
+    }
+
+    function getTempColor(temp, minT, maxT) {
+      if (maxT <= minT) maxT = minT + 0.1;
+      let ratio = Math.max(0, Math.min(1, (temp - minT) / (maxT - minT)));
+      const hue = (1 - ratio) * 240;
+      const rgb = hslToRgb(hue, 95, 48);
+      return { rgb, css: `rgb(${rgb[0]},${rgb[1]},${rgb[2]})` };
+    }
+
+    function bilinear8x8(src, outSize) {
+      const dst = new Float32Array(outSize * outSize);
+      const scale = 7 / (outSize - 1);
+      for (let y = 0; y < outSize; y++) {
+        const gy = y * scale;
+        const y0 = Math.floor(gy), y1 = Math.min(y0 + 1, 7);
+        const wy = gy - y0;
+        for (let x = 0; x < outSize; x++) {
+          const gx = x * scale;
+          const x0 = Math.floor(gx), x1 = Math.min(x0 + 1, 7);
+          const wx = gx - x0;
+          const top = src[y0 * 8 + x0] * (1 - wx) + src[y0 * 8 + x1] * wx;
+          const bot = src[y1 * 8 + x0] * (1 - wx) + src[y1 * 8 + x1] * wx;
+          dst[y * outSize + x] = top * (1 - wy) + bot * wy;
+        }
+      }
+      return dst;
+    }
+
+    function renderHeatmap(data64) {
+      currentArray = data64;
+      const arrMin = Math.min(...data64);
+      const arrMax = Math.max(...data64);
+      minMaxVal.textContent = `${arrMin.toFixed(1)} / ${arrMax.toFixed(1)}`;
+
+      let minT = parseFloat(minTempInput.value) || 22;
+      let maxT = parseFloat(maxTempInput.value) || 32;
+      if (autoScale.checked) {
+        minT = arrMin; maxT = arrMax;
+        minTempInput.value = minT.toFixed(1);
+        maxTempInput.value = maxT.toFixed(1);
+      }
+
+      labelMin.textContent = `${minT.toFixed(1)} °C`;
+      labelMid.textContent = `${((minT + maxT) / 2).toFixed(1)} °C`;
+      labelMax.textContent = `${maxT.toFixed(1)} °C`;
+
+      const showTxt = showValues.checked;
+      if (renderMode.value === "raw") {
+        canvas.style.display = "none";
+        gridOverlay.classList.add("raw-mode");
+        for (let i = 0; i < 64; i++) {
+          cells[i].style.backgroundColor = getTempColor(data64[i], minT, maxT).css;
+          cells[i].textContent = showTxt ? data64[i].toFixed(1) : "";
+        }
+      } else {
+        canvas.style.display = "block";
+        gridOverlay.classList.remove("raw-mode");
+        const dim = 32;
+        const interp = bilinear8x8(data64, dim);
+        const off = document.createElement("canvas");
+        off.width = dim; off.height = dim;
+        const offCtx = off.getContext("2d");
+        const img = offCtx.createImageData(dim, dim);
+        for (let i = 0; i < interp.length; i++) {
+          const { rgb } = getTempColor(interp[i], minT, maxT);
+          img.data[i * 4] = rgb[0];
+          img.data[i * 4 + 1] = rgb[1];
+          img.data[i * 4 + 2] = rgb[2];
+          img.data[i * 4 + 3] = 255;
+        }
+        offCtx.putImageData(img, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < 64; i++) {
+          cells[i].style.backgroundColor = "transparent";
+          cells[i].textContent = showTxt ? data64[i].toFixed(1) : "";
+        }
+      }
+    }
+
+    function updateUs100Display(distMm) {
+      latestUsDist = distMm;
+      usDistText.textContent = `${distMm} mm (${(distMm / 10).toFixed(1)} cm)`;
+      // 距離比例條上限設為 2000 mm (200 cm)
+      const pct = Math.max(0, Math.min(100, (distMm / 2000) * 100));
+      usBarFill.style.width = `${pct}%`;
+
+      if (distMm > 0 && distMm < 200) {
+        usDistText.style.color = "#f87171"; // 小於 20 cm 紅色警示
+      } else if (distMm >= 200 && distMm < 500) {
+        usDistText.style.color = "#facc15"; // 20~50 cm 黃色提醒
+      } else {
+        usDistText.style.color = "#34d399"; // 安全距離綠色
+      }
+    }
+
+    // ================= Jack Head 搖桿控制封包發送邏輯 =================
+    // 5 Bytes: [0xCC, 0x01, int8_t X (-100~100), int8_t Y (-100~100), XOR_CRC]
+    let joyX = 0;
+    let joyY = 0;
+    let lastSentTime = 0;
+    let lastSentX = 0;
+    let lastSentY = 0;
+
+    function sendJoystickPacket(x, y, force = false) {
+      const now = performance.now();
+      if (!force && (now - lastSentTime < 50)) return;
+      if (!force && x === lastSentX && y === lastSentY) return;
+
+      lastSentTime = now;
+      lastSentX = x;
+      lastSentY = y;
+
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+      const pkt = new Uint8Array(5);
+      const view = new DataView(pkt.buffer);
+      pkt[0] = 0xCC;
+      pkt[1] = 0x01;
+      view.setInt8(2, x);
+      view.setInt8(3, y);
+      pkt[4] = pkt[0] ^ pkt[1] ^ pkt[2] ^ pkt[3];
+
+      ws.send(pkt.buffer);
+    }
+
+    let isDragging = false;
+    const maxRadius = 63;
+
+    function updateJoystickFromPointer(clientX, clientY) {
+      const rect = joyBase.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+
+      let dx = clientX - centerX;
+      let dy = clientY - centerY;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > maxRadius) {
+        dx = (dx / dist) * maxRadius;
+        dy = (dy / dist) * maxRadius;
+      }
+
+      joyHead.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+
+      joyX = Math.round((dx / maxRadius) * 100);
+      joyY = Math.round((-dy / maxRadius) * 100);
+
+      joyReadout.textContent = `X: ${joyX} | Y: ${joyY}`;
+      sendJoystickPacket(joyX, joyY, false);
+    }
+
+    function resetJoystick() {
+      isDragging = false;
+      joyHead.classList.remove("active");
+      joyHead.style.transform = "translate(-50%, -50%)";
+      joyX = 0;
+      joyY = 0;
+      joyReadout.textContent = "X: 0 | Y: 0";
+      sendJoystickPacket(0, 0, true);
+    }
+
+    joyBase.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      joyHead.classList.add("active");
+      joyBase.setPointerCapture(e.pointerId);
+      updateJoystickFromPointer(e.clientX, e.clientY);
+    });
+
+    joyBase.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      updateJoystickFromPointer(e.clientX, e.clientY);
+    });
+
+    joyBase.addEventListener("pointerup", resetJoystick);
+    joyBase.addEventListener("pointercancel", resetJoystick);
+
+    // ================= 解析 270-byte WIFI_OUT_Data 封包 =================
+    function parseWifiOutPacket(arrayBuffer) {
+      if (arrayBuffer.byteLength !== 270) return;
+
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+
+      // 1. 檢查標頭 0x1B 0xC2 與 typeid 0x31
+      if (bytes[0] !== 0x1B || bytes[1] !== 0xC2 || bytes[2] !== 0x31) return;
+
+      // 2. 驗證最後 1 byte XOR Checksum (涵蓋 byte 0..268)
+      let calcCrc = 0;
+      for (let i = 0; i < 269; i++) {
+        calcCrc ^= bytes[i];
+      }
+      const recvCrc = bytes[269];
+      const hexCrc = "0x" + recvCrc.toString(16).toUpperCase().padStart(2, "0");
+
+      if (calcCrc !== recvCrc) {
+        crcStatusVal.textContent = `${hexCrc} (Err)`;
+        crcStatusVal.style.color = "#f87171";
+        return;
+      }
+
+      crcStatusVal.textContent = `${hexCrc} (OK)`;
+      crcStatusVal.style.color = "#4ade80";
+
+      // 3. 解析流水號與資料長度 (Little-Endian)
+      latestTypePkt = view.getUint16(3, true);
+      latestTotalPkt = view.getUint32(5, true);
+      const dataLength = view.getUint16(9, true); // 預期為 258
+      pktSeqVal.textContent = `${latestTypePkt} / ${latestTotalPkt}`;
+
+      if (dataLength !== 258) return;
+
+      // 4. 解析 AMG_data[64] (Offset 11..266)
+      const pixels = new Array(64);
+      for (let i = 0; i < 64; i++) {
+        pixels[i] = view.getFloat32(11 + i * 4, true);
+      }
+
+      // 5. 解析 US_data (Offset 267..268, uint16_t)
+      const usDist = view.getUint16(267, true);
+
+      renderHeatmap(pixels);
+      updateUs100Display(usDist);
+    }
+
+    function connectLocalServer() {
+      const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+      const host = window.location.host || "127.0.0.1:8765";
+      ws = new WebSocket(`${protocol}//${host}/ws`);
+      ws.binaryType = "arraybuffer";
+
+      ws.onopen = () => {
+        wsStatus.textContent = "Live (270B Struct)";
+        wsStatus.style.color = "#4ade80";
+      };
+
+      ws.onclose = () => {
+        wsStatus.textContent = "Reconnecting...";
+        wsStatus.style.color = "#f87171";
+        setTimeout(connectLocalServer, 1500);
+      };
+
+      ws.onmessage = (event) => {
+        if (event.data instanceof ArrayBuffer) {
+          parseWifiOutPacket(event.data);
+        }
+      };
+    }
+
+    document.getElementById("btnCsv").addEventListener("click", () => {
+      const rows = [
+        `# TypePackNum,${latestTypePkt},TotalPackNum,${latestTotalPkt}`,
+        `# US-100 Distance (mm),${latestUsDist}`,
+        `Row/Col,Col0,Col1,Col2,Col3,Col4,Col5,Col6,Col7`
+      ];
+      for (let r = 0; r < 8; r++) {
+        const line = [];
+        for (let c = 0; c < 8; c++) line.push(currentArray[r * 8 + c].toFixed(2));
+        rows.push(`Row${r},${line.join(",")}`);
+      }
+      const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `AMG8833_US100_${Date.now()}.csv`;
+      a.click();
+    });
+
+    [renderMode, minTempInput, maxTempInput, showValues, autoScale].forEach(el => {
+      el.addEventListener("input", () => renderHeatmap(currentArray));
+    });
+
+    renderHeatmap(currentArray);
+    updateUs100Display(0);
+    connectLocalServer();
+  </script>
+</body>
+</html>
