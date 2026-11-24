@@ -10,7 +10,7 @@ const uint16_t SERVER_PORT = 8080;
 const char*    SERVER_PATH = "/ws";
 
 //--------Baut rate setting
-#define UART_BAUD 9600 
+#define UART_BAUD 250000
 
 
 //------------------------------
@@ -30,7 +30,18 @@ typedef struct __attribute__((packed)){
     uint8_t crc;
 }WIFI_OUT_Data;
 
+typedef struct __attribute__((packed)){
+    uint8_t header[2];
+    uint8_t typeId;
+    uint16_t typepacknum;
+    uint32_t totalpacknum;
+    uint16_t datalength;
+    uint8_t Mic_data[128];
+    uint8_t crc;
+}WIFI_OUT2_Data;
+
 WIFI_OUT_Data wifiOut;
+WIFI_OUT2_Data wifiOut2;
 
 
 
@@ -40,8 +51,10 @@ uint8_t databuff[300];
 int8_t currentJoyX = 0;
 int8_t currentJoyY = 0;
 int16_t rxlen = 0;
-uint16_t rxlen_limit=800;
+uint16_t rxlen_limit=788;
 uint16_t datalength =0;
+
+uint8_t micDataPackIndex = 0;
 
 
 uint8_t CRC_cal(uint8_t *data, size_t size)
@@ -56,14 +69,14 @@ uint8_t CRC_cal(uint8_t *data, size_t size)
     return crctmp;
 }
 
-void wifiSend()
+void wifiSend(uint8_t *data, size_t size)
 {
   if (!wsConnected) 
     {
         return; 
     }
-  wifiOut.crc = CRC_cal((uint8_t *)&wifiOut, sizeof(wifiOut));
-  webSocket.sendBIN((uint8_t *)&wifiOut, sizeof(wifiOut));
+  data[size-1] = CRC_cal(data, size);
+  webSocket.sendBIN(data, size);
   Serial.println("WIFI Send");
 }
 
@@ -93,11 +106,26 @@ void uartDataProcessor()
       case 0x11:
           Serial.println("AMG package received");
           memcpy(wifiOut.AMG_data, &uart_rx_buff[11], 64 * sizeof(float));
-          wifiSend();
+          wifiSend((uint8_t *)&wifiOut, sizeof(wifiOut));
         break;
       case 0x22:
           Serial.println("US package received");
           wifiOut.US_data =  (uart_rx_buff[12]<<8) | uart_rx_buff[11];
+        break;
+      case 0x33:
+          Serial.println("MIC package received");
+          memcpy((wifiOut2.Mic_data+micDataPackIndex*32), &uart_rx_buff[11], 32 * sizeof(uint8_t));
+          micDataPackIndex++;
+          if(micDataPackIndex == 4)
+          {
+            wifiSend((uint8_t *)&wifiOut2, sizeof(wifiOut2));
+            micDataPackIndex = 0;
+          }
+
+      //    for(i=0;i<32;i++)
+      //   {
+      //      Serial.printf("0x%02X ", uart_rx_buff[i+11]);
+      //    }
         break;
      // default:
     }
@@ -121,12 +149,12 @@ void webSocketEvent(WStype_t type, uint8_t* payload, size_t length)
       wsConnected = false;
       currentJoyX = 0;  
       currentJoyY = 0;
-      Serial.println("[WS] Disconnected from phone server (Joystick reset to 0, 0)");
+      Serial.println("[WS] Disconnected from server (Joystick reset to 0, 0)");
       break;
 
     case WStype_CONNECTED:
       wsConnected = true;
-      Serial.printf("[WS] Connected to phone server at %s\n", payload);
+      Serial.printf("[WS] Connected to server at %s\n", payload);
       break;
 
     case WStype_BIN:
@@ -141,7 +169,7 @@ void webSocketEvent(WStype_t type, uint8_t* payload, size_t length)
           Serial.printf("[Joystick] X: %4d | Y: %4d\n", currentJoyX, currentJoyY);
 
           // send jackhead data to ATMEGA328
-          // Serial1.write(payload, 5);
+          Serial1.write(payload, 5);
         }
         else
         {
@@ -166,6 +194,13 @@ wifiOut.datalength = sizeof(float)*64 + sizeof(uint16_t)*1;
 wifiOut.typepacknum = 0;
 wifiOut.totalpacknum = 0;
 wifiOut.US_data = 0;
+
+wifiOut2.header[0]=0x1B;
+wifiOut2.header[1]=0xC2;
+wifiOut2.typeId = 0x35;
+wifiOut2.datalength = sizeof(uint8_t)*128;
+wifiOut2.typepacknum = 0;
+wifiOut2.totalpacknum = 0;
 
   Serial.begin(115200);
   Serial1.begin(UART_BAUD);
@@ -200,7 +235,7 @@ void loop()
   uint8_t uartTmp;
   uint16_t i,j;
 
-/*
+
   if (WiFi.status() != WL_CONNECTED)
   {
     wsConnected = false;
@@ -209,7 +244,6 @@ void loop()
     return;
   }
 
-*/
 
   while (Serial1.available())
   {
@@ -251,7 +285,8 @@ void loop()
      if(rxlen >= (rxlen_limit-1))
      {
       rxlen = 0;
-      uart_rx_flag = true;
+      uartDataProcessor();
+    //  uart_rx_flag = true;
       continue;
    //   Serial.println("Next");
      }
@@ -259,11 +294,11 @@ void loop()
   rxlen++;
   }
 
-  if(uart_rx_flag == true)
-  {
-    uart_rx_flag = false;
-    uartDataProcessor();
-  }
+ // if(uart_rx_flag == true)
+ // {
+ //   uart_rx_flag = false;
+ //   uartDataProcessor();
+ // }
 
 
   webSocket.loop();
