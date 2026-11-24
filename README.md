@@ -203,7 +203,86 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 ## MVP Demo
 <img width="1269" height="952" alt="image" src="https://github.com/user-attachments/assets/a028716c-1d48-4be3-82ae-802de38edba1" />
 
+# MVP Requirements and Validation
 
+## Software Requirements Specification (SRS)
+
+| ID | Requirement | How Validated | Status |
+|---|---|---|---|
+| SRS-01 | The rover shall accept forward, backward, left, right, and stop commands from the browser and respond within 500 ms. | Send each command through the browser and verify the correct motor response. | In Progress |
+| SRS-02 | The rover shall read the 8x8 AMG8833 thermal array at least twice per second and detect a heat source above a set threshold. | Place a warm object in front of the sensor and verify the thermal values and detection response. | Validated |
+| SRS-03 | The rover shall measure ultrasonic distance at least every 200 ms and stop forward movement when an obstacle is within 20 cm. | Move an object inside and outside the 20 cm threshold and verify the motor-stop response. | In Progress |
+| SRS-04 | The rover shall sample the MAX4466 microphone using the ADC and detect sounds above a set amplitude threshold. | Compare microphone ADC readings during quiet conditions and loud voice/clap inputs. | Validated |
+| SRS-05 | The LCD shall display rover status and show "PERSON FOUND" within 500 ms of a thermal or sound detection. | Trigger the thermal or sound detection and verify the LCD changes states. | In Progress |
+| SRS-06 | The rover shall send thermal, ultrasonic, microphone, and detection data to the browser at least once per second. | Compare sensor values on the ATmega with values displayed on the browser dashboard. | In Progress |
+| SRS-07 | The rover shall use timers and interrupts for motor PWM, ultrasonic timing, and microphone sampling while remaining responsive to commands. | Operate the sensors and motors together and verify commands are still processed correctly. | In Progress |
+
+## Hardware Requirements Specification (HRS)
+
+| ID | Requirement | How Validated | Status |
+|---|---|---|---|
+| HRS-01 | The ATmega328PB shall operate at 16 MHz and interface with the rover sensors, motor drivers, LCD, and ESP32. | Run the integrated firmware and verify communication with each connected subsystem. | In Progress |
+| HRS-02 | The thermal subsystem shall provide an 8x8 thermal image and update at least twice per second. | Read all 64 AMG8833 pixels and verify values change when a warm object is introduced. | Validated |
+| HRS-03 | The ultrasonic sensor shall measure obstacles from approximately 10 cm to 100 cm. | Place an object at known distances and compare the sensor reading with the measured distance. | Validated |
+| HRS-04 | The microphone subsystem shall provide an analog signal that can be sampled by the ATmega ADC for sound detection. | Record ADC values during quiet and loud conditions and verify a measurable amplitude difference. | Validated |
+| HRS-05 | The drive system shall use four DC gear motors controlled as independent left and right pairs using two TB6612FNG drivers with forward, reverse, stop, and PWM speed control. | Test both sides forward and backward and measure PWM duty cycles with an oscilloscope. | Validated |
+| HRS-06 | The rover shall use an ST7735 color LCD capable of displaying rover status and detection alerts. | Display the required screens and verify the text is readable. | Validated |
+| HRS-07 | The ESP32 shall communicate with the ATmega over UART and provide Wi-Fi communication with the browser interface. | Send known UART messages and verify communication between the ESP32, ATmega, and browser. | In Progress |
+| HRS-08 | A portable 5 V USB charger shall power the rover's 5 V rail, including the ATmega and TB6612 VCC/VM inputs. A regulator shall generate the 3.3 V rail for 3.3 V peripherals. All devices shall share a common ground. | Verify the rover electronics and motors operate from the portable charger and confirm the 3.3 V regulator output. | In Progress |
+| HRS-09 | All electronics shall be securely mounted to the chassis with sensors unobstructed and the LCD visible. | Inspect the completed rover and operate it in each direction while checking that all hardware remains secure. | Pending Chassis |
+
+## Power Distribution
+
+The rover uses a portable USB charger as its main power source.
+
+```text
+Portable Charger
+       |
+       | 5 V
+       v
+   5 V Rail
+       |
+       +----> ATmega328PB
+       +----> TB6612 Driver #1 VCC and VM
+       +----> TB6612 Driver #2 VCC and VM
+       +----> 5 V peripherals
+       |
+       +----> 3.3 V Regulator
+                  |
+                  +----> 3.3 V peripherals
+
+All grounds are connected together.
+```
+
+The AMS1117-3.3 regulator is powered from the 5 V rail rather than the originally proposed 9 V rail, reducing the voltage drop and heat dissipation.
+
+## Final Project Requirement Coverage
+
+| Course Requirement | How the Project Fulfills It |
+|---|---|
+| Power Management | Portable 5 V supply, separate 3.3 V regulation, and motor/logic power distribution. |
+| Timers / PWM | Timer-generated PWM controls motor speed and ultrasonic timing. |
+| Interrupts | Interrupts/timers are used for time-sensitive sensor and motor functions. |
+| Advanced Topic | ESP32 Wi-Fi communication and browser-based telemetry/control. |
+| Two Output Devices | Four DC motors and ST7735 LCD. |
+| Two Input Devices | AMG8833 thermal sensor, ultrasonic sensor, and microphone. |
+| Analog Sensor | MAX4466 microphone produces an analog signal read by the ATmega ADC. |
+| I2C / SPI | AMG8833 uses I2C and the LCD uses a serial display interface. |
+| Complexity / Integration | Motors, multiple sensors, LCD, ESP32, power system, and browser interface operate as one rover system. |
+
+## Validation Evidence
+
+Photos and videos should be included for:
+
+- Thermal sensor readings
+- Ultrasonic distance testing
+- Microphone ADC response
+- Motor forward/reverse testing
+- PWM oscilloscope measurements
+- LCD status screens
+- Power module / power wiring
+- Browser dashboard and ESP32 communication
+- Final integrated rover
 ## Final Report
 
 Don't forget to make the GitHub pages public website!
