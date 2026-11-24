@@ -261,6 +261,14 @@ Photos and videos should be included for:
 - Power module / power wiring
 - Browser dashboard and ESP32 communication
 - Final integrated rover
+
+Note that below are photos for the motor requirements and there are videos for the other requirements in the github under MVP
+
+<img width="4032" height="3024" alt="MotorTest_OCRA=160" src="https://github.com/user-attachments/assets/482cffbf-eb19-4405-a4aa-288456e50977" />
+<img width="4032" height="3024" alt="MotorTest_OCRA=230" src="https://github.com/user-attachments/assets/8aee1a87-c822-4fb7-b634-0f9d2bb78b90" />
+<img width="4032" height="3024" alt="MotorTest_OCRA=80" src="https://github.com/user-attachments/assets/71548f6e-0b87-4aff-898a-0308ee4b17a6" />
+
+
 ## Final Report
 
 Don't forget to make the GitHub pages public website!
