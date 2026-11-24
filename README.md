@@ -225,7 +225,7 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 | HRS-06 | The rover shall use an ST7735 color LCD capable of displaying rover status and detection alerts. | Display the required screens and verify the text is readable. | Validated |
 | HRS-07 | The ESP32 shall communicate with the ATmega over UART and provide Wi-Fi communication with the browser interface. | Send known UART messages and verify communication between the ESP32, ATmega, and browser. | In Progress |
 | HRS-08 | A portable 5 V USB charger shall power the rover's 5 V rail, including the ATmega and TB6612 VCC/VM inputs. All devices shall share a common ground. | Verify the rover electronics and motors operate from the portable charger and confirm the 3.3 V regulator output. | In Progress |
-| HRS-09 | All electronics shall be securely mounted to the chassis with sensors unobstructed and the LCD visible. | Inspect the completed rover and operate it in each direction while checking that all hardware remains secure. | Pending Chassis |
+| HRS-09 | All electronics shall be securely mounted to the chassis with sensors unobstructed and the LCD visible. | Inspect the completed rover and operate it in each direction while checking that all hardware remains secure. | Validated |
 
 
 | Course Requirement | How the Project Fulfills It |
