@@ -201,39 +201,41 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 3.Assemble the components on the rover chassis and complete Wi-Fi control/telemetry for the MVP demonstration
 
 ## MVP Demo
+
+Block Diagram
 <img width="1269" height="952" alt="image" src="https://github.com/user-attachments/assets/a028716c-1d48-4be3-82ae-802de38edba1" />
 
 
 
-| ID | Requirement | How Validated | Current Status |
+
+| ID | Software Requirement | How Validated | Current Status |
 |---|---|---|---|
-| SRS-01 | The rover shall control the four motors to move forward, backward, turn left, turn right, and stop within 500 ms of receiving a movement command. | Send each movement command and verify the four motors respond with the correct direction within 500 ms. | Need to do |
-| SRS-02 | The LCD shall update within 500 ms to display the rover's current state and shall display "PERSON FOUND" when a person-detection condition occurs. | Trigger different rover states and verify the correct message appears on the LCD within 500 ms. | Need to do |
-| SRS-03 | The rover shall read the ultrasonic sensor at least every 200 ms and stop forward movement when an obstacle is detected within 20 cm. | Place an object closer than 20 cm while forward movement is commanded and verify the motors stop. | Need to do |
-| SRS-04 | The rover shall read the 8x8 infrared thermal sensor at least 2 times per second and detect a heat source above a defined temperature threshold. | Place a warm object in front of the sensor and verify the thermal readings update at least every 500 ms and trigger detection. | Need to do |
-| SRS-05 | The rover shall sample the microphone using the ATmega ADC and detect a sound event when the measured amplitude exceeds a defined threshold. | Compare quiet conditions with a loud voice, clap, or tap and verify only the louder signal triggers detection. | Need to do |
+| SRS-01 | The firmware shall respond to forward, backward, left, right, and stop commands within 500 ms of receiving the command. | Send each of the 5 commands and verify the correct motor action occurs within 500 ms. | Need to Do |
+| SRS-02 | The firmware shall read the ultrasonic sensor at least once every 200 ms and stop forward motor motion when an obstacle is less than 20 cm away. | Command forward motion, place an object within 20 cm, and verify the motors stop. | Need to Do |
+| SRS-03 | The firmware shall read the 8x8 thermal sensor at least 2 times per second and trigger a detection when a measured temperature exceeds the selected threshold. | Place a warm object in front of the thermal sensor and verify a detection is triggered within 500 ms. | Need to Do |
+| SRS-04 | The firmware shall sample the microphone at least 100 times per second and trigger a sound event when the measured ADC amplitude exceeds the selected threshold. | Generate quiet and loud sounds and verify only the loud sound triggers the detection state. | Need to Do |
+| SRS-05 | The firmware shall update the LCD within 500 ms of a rover-state change and display "PERSON FOUND" when either the thermal or sound detection condition is triggered. | Trigger the thermal and microphone detection conditions and verify the LCD changes to "PERSON FOUND" within 500 ms. | Need to Do |
 
 
-| ID | Requirement | How Validated | Current Status |
+| ID | Hardware Requirement | How Validated | Current Status |
 |---|---|---|---|
-| HRS-01 | The drive system shall use 4 DC motors arranged as 2 left-side and 2 right-side motors. Each side shall support forward and reverse motion, and motor speed shall be controllable using PWM from approximately 30% to 90% duty cycle. | Record a video of both motor pairs moving forward and backward and measure PWM duty cycles of approximately 31%, 63%, and 90% with an oscilloscope. | Validated |
-| HRS-02 | The rover shall use an LCD with at least 128x128 pixel resolution capable of displaying rover status messages and the "PERSON FOUND" alert. | Display the required rover states and photograph the LCD to verify that the text is readable. | Need to do |
-| HRS-03 | The ultrasonic sensor shall measure obstacles over a range of approximately 10 cm to 100 cm. | Place an object at known distances such as 10 cm, 20 cm, 50 cm, and 100 cm and compare the measured values. | need to do |
-| HRS-04 | The infrared thermal sensor shall provide an 8x8 array containing 64 temperature measurements and update at least 2 times per second. | Read all 64 temperature values and verify the values change when a warm object is moved through the sensor's field of view. | Need to do |
-| HRS-05 | The microphone shall produce an analog output that can be measured by the ATmega ADC and shall produce a clearly different signal amplitude between quiet conditions and a nearby loud voice, clap, or tap. | Record ADC readings during quiet and loud conditions and compare the measured amplitudes. | Need to do |
+| HRS-01 | The motor-driver hardware shall accept PWM motor-control signals between approximately 30% and 90% duty cycle. | Measure PWM signals of approximately 31%, 63%, and 90% duty cycle using an oscilloscope. | Completed |
+| HRS-02 | The drive hardware shall use 4 DC motors arranged as 2 left-side and 2 right-side motors, and each side shall support forward and reverse rotation. | Run each motor pair forward and backward for at least 3 seconds and record a video showing the direction of all 4 motors. | Need to Do |
+| HRS-03 | The ultrasonic sensor hardware shall provide usable distance measurements between 10 cm and 100 cm with an error of no more than 5 cm. | Place an object at 10 cm, 20 cm, 50 cm, and 100 cm and compare the sensor reading with the measured distance. | Need to Do |
+| HRS-04 | The thermal sensor hardware shall provide an 8x8 array of 64 temperature readings and update at least 2 times per second. | Read all 64 values and verify that a warm object causes a visible temperature change in the array within 500 ms. | Need to Do |
+| HRS-05 | The microphone hardware shall provide an analog signal readable by the ATmega ADC and show at least a 20% increase in measured amplitude between quiet conditions and a nearby clap or loud voice. | Record ADC amplitude during quiet conditions and during a clap or loud voice and compare the two values. | Need to Do |
 
-## Validation Evidence
 
-- HRS-01: motor-direction video and oscilloscope measurements at approximately 31%, 63%, and 90% PWM duty cycle
-- HRS-02: LCD status-screen photos
-- HRS-03: ultrasonic distance measurements
-- HRS-04: 8x8 thermal sensor readings or heat-map image
-- HRS-05: microphone ADC readings during quiet and loud conditions
-- SRS-01: movement-command test
-- SRS-02: LCD state-change test
-- SRS-03: automatic obstacle-stop test
-- SRS-04: thermal detection test
-- SRS-05: sound-detection threshold test
+- HRS-01 validates PWM motor speed control using the oscilloscope.
+- HRS-02 validates the 4-motor drive hardware and forward/reverse direction.
+- HRS-03 validates ultrasonic distance sensing.
+- HRS-04 validates the 8x8 thermal sensor.
+- HRS-05 validates the analog microphone hardware.
+- SRS-01 validates rover movement commands.
+- SRS-02 validates automatic obstacle stopping.
+- SRS-03 validates thermal-based human detection.
+- SRS-04 validates sound-event detection.
+- SRS-05 validates LCD status and "PERSON FOUND" behavior.
 
 
 | Course Requirement | How the Project Fulfills It |
