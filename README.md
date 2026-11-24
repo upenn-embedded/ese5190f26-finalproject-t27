@@ -203,9 +203,6 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 ## MVP Demo
 <img width="1269" height="952" alt="image" src="https://github.com/user-attachments/assets/a028716c-1d48-4be3-82ae-802de38edba1" />
 
-# MVP Requirements and Validation
-
-## Software Requirements Specification (SRS)
 
 | ID | Requirement | How Validated | Status |
 |---|---|---|---|
@@ -217,7 +214,6 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 | SRS-06 | The rover shall send thermal, ultrasonic, microphone, and detection data to the browser at least once per second. | Compare sensor values on the ATmega with values displayed on the browser dashboard. | In Progress |
 | SRS-07 | The rover shall use timers and interrupts for motor PWM, ultrasonic timing, and microphone sampling while remaining responsive to commands. | Operate the sensors and motors together and verify commands are still processed correctly. | In Progress |
 
-## Hardware Requirements Specification (HRS)
 
 | ID | Requirement | How Validated | Status |
 |---|---|---|---|
@@ -228,35 +224,14 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 | HRS-05 | The drive system shall use four DC gear motors controlled as independent left and right pairs using two TB6612FNG drivers with forward, reverse, stop, and PWM speed control. | Test both sides forward and backward and measure PWM duty cycles with an oscilloscope. | Validated |
 | HRS-06 | The rover shall use an ST7735 color LCD capable of displaying rover status and detection alerts. | Display the required screens and verify the text is readable. | Validated |
 | HRS-07 | The ESP32 shall communicate with the ATmega over UART and provide Wi-Fi communication with the browser interface. | Send known UART messages and verify communication between the ESP32, ATmega, and browser. | In Progress |
-| HRS-08 | A portable 5 V USB charger shall power the rover's 5 V rail, including the ATmega and TB6612 VCC/VM inputs. A regulator shall generate the 3.3 V rail for 3.3 V peripherals. All devices shall share a common ground. | Verify the rover electronics and motors operate from the portable charger and confirm the 3.3 V regulator output. | In Progress |
+| HRS-08 | A portable 5 V USB charger shall power the rover's 5 V rail, including the ATmega and TB6612 VCC/VM inputs. All devices shall share a common ground. | Verify the rover electronics and motors operate from the portable charger and confirm the 3.3 V regulator output. | In Progress |
 | HRS-09 | All electronics shall be securely mounted to the chassis with sensors unobstructed and the LCD visible. | Inspect the completed rover and operate it in each direction while checking that all hardware remains secure. | Pending Chassis |
 
-## Power Distribution
 
-The rover uses a portable USB charger as its main power source.
 
 ```text
-Portable Charger
-       |
-       | 5 V
-       v
-   5 V Rail
-       |
-       +----> ATmega328PB
-       +----> TB6612 Driver #1 VCC and VM
-       +----> TB6612 Driver #2 VCC and VM
-       +----> 5 V peripherals
-       |
-       +----> 3.3 V Regulator
-                  |
-                  +----> 3.3 V peripherals
 
-All grounds are connected together.
-```
 
-The AMS1117-3.3 regulator is powered from the 5 V rail rather than the originally proposed 9 V rail, reducing the voltage drop and heat dissipation.
-
-## Final Project Requirement Coverage
 
 | Course Requirement | How the Project Fulfills It |
 |---|---|
@@ -270,7 +245,6 @@ The AMS1117-3.3 regulator is powered from the 5 V rail rather than the originall
 | I2C / SPI | AMG8833 uses I2C and the LCD uses a serial display interface. |
 | Complexity / Integration | Motors, multiple sensors, LCD, ESP32, power system, and browser interface operate as one rover system. |
 
-## Validation Evidence
 
 Photos and videos should be included for:
 
