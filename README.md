@@ -270,6 +270,9 @@ Note that below are photos for the motor requirements and there are videos for t
 <img width="4032" height="3024" alt="MotorTest_OCRA=230" src="https://github.com/user-attachments/assets/8aee1a87-c822-4fb7-b634-0f9d2bb78b90" />
 <img width="4032" height="3024" alt="MotorTest_OCRA=80" src="https://github.com/user-attachments/assets/71548f6e-0b87-4aff-898a-0308ee4b17a6" />
 
+Presentation Slides
+[ESE 5190 MVP T27.pdf](https://github.com/user-attachments/files/35369985/ESE.5190.MVP.T27.pdf)
+
 
 ## Final Report
 
