@@ -201,6 +201,8 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 3.Assemble the components on the rover chassis and complete Wi-Fi control/telemetry for the MVP demonstration
 
 ## MVP Demo
+<img width="1269" height="952" alt="image" src="https://github.com/user-attachments/assets/a028716c-1d48-4be3-82ae-802de38edba1" />
+
 
 ## Final Report
 
