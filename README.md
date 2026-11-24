@@ -206,10 +206,10 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 
 | ID | Requirement | How Validated | Status |
 |---|---|---|---|
-| SRS-01 | The rover shall accept forward, backward, left, right, and stop commands from the browser and respond within 500 ms. | Send each command through the browser and verify the correct motor response. | In Progress |
+| SRS-01 | The rover shall accept forward, backward, left, right, and stop commands from the browser and respond within 500 ms. | Send each command through the browser and verify the correct motor response. Take slow mo video and determine response time | In Progress |
 | SRS-02 | The rover shall read the 8x8 AMG8833 thermal array at least twice per second and detect a heat source above a set threshold. | Place a warm object in front of the sensor and verify the thermal values and detection response. | Validated |
 | SRS-03 | The rover shall measure ultrasonic distance at least every 200 ms and stop forward movement when an obstacle is within 20 cm. | Move an object inside and outside the 20 cm threshold and verify the motor-stop response. | In Progress |
-| SRS-04 | The rover shall sample the MAX4466 microphone using the ADC and detect sounds above a set amplitude threshold. | Compare microphone ADC readings during quiet conditions and loud voice/clap inputs. | Validated |
+| SRS-04 | The rover shall sample the MAX4466 microphone using the ADC and detect sounds above a set amplitude threshold. | Compare microphone ADC readings during quiet conditions and loud voice/clap inputs. We will use a phone to measure a sound and another to play the sound. | Validated |
 | SRS-05 | The LCD shall display rover status and show "PERSON FOUND" within 500 ms of a thermal or sound detection. | Trigger the thermal or sound detection and verify the LCD changes states. | In Progress |
 | SRS-06 | The rover shall send thermal, ultrasonic, microphone, and detection data to the browser at least once per second. | Compare sensor values on the ATmega with values displayed on the browser dashboard. | In Progress |
 | SRS-07 | The rover shall use timers and interrupts for motor PWM, ultrasonic timing, and microphone sampling while remaining responsive to commands. | Operate the sensors and motors together and verify commands are still processed correctly. | In Progress |
