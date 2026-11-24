@@ -204,28 +204,36 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 <img width="1269" height="952" alt="image" src="https://github.com/user-attachments/assets/a028716c-1d48-4be3-82ae-802de38edba1" />
 
 
-| ID | Requirement | How Validated | Status |
+
+| ID | Requirement | How Validated | Current Status |
 |---|---|---|---|
-| SRS-01 | The rover shall accept forward, backward, left, right, and stop commands from the browser and respond within 500 ms. | Send each command through the browser and verify the correct motor response. Take slow mo video and determine response time | In Progress |
-| SRS-02 | The rover shall read the 8x8 AMG8833 thermal array at least twice per second and detect a heat source above a set threshold. | Place a warm object in front of the sensor and verify the thermal values and detection response. | Validated |
-| SRS-03 | The rover shall measure ultrasonic distance at least every 200 ms and stop forward movement when an obstacle is within 20 cm. | Move an object inside and outside the 20 cm threshold and verify the motor-stop response. | In Progress |
-| SRS-04 | The rover shall sample the MAX4466 microphone using the ADC and detect sounds above a set amplitude threshold. | Compare microphone ADC readings during quiet conditions and loud voice/clap inputs. We will use a phone to measure a sound and another to play the sound. | Validated |
-| SRS-05 | The LCD shall display rover status and show "PERSON FOUND" within 500 ms of a thermal or sound detection. | Trigger the thermal or sound detection and verify the LCD changes states. | In Progress |
-| SRS-06 | The rover shall send thermal, ultrasonic, microphone, and detection data to the browser at least once per second. | Compare sensor values on the ATmega with values displayed on the browser dashboard. | In Progress |
-| SRS-07 | The rover shall use timers and interrupts for motor PWM, ultrasonic timing, and microphone sampling while remaining responsive to commands. | Operate the sensors and motors together and verify commands are still processed correctly. | In Progress |
+| SRS-01 | The rover shall control the four motors to move forward, backward, turn left, turn right, and stop within 500 ms of receiving a movement command. | Send each movement command and verify the four motors respond with the correct direction within 500 ms. | Need to do |
+| SRS-02 | The LCD shall update within 500 ms to display the rover's current state and shall display "PERSON FOUND" when a person-detection condition occurs. | Trigger different rover states and verify the correct message appears on the LCD within 500 ms. | Need to do |
+| SRS-03 | The rover shall read the ultrasonic sensor at least every 200 ms and stop forward movement when an obstacle is detected within 20 cm. | Place an object closer than 20 cm while forward movement is commanded and verify the motors stop. | Need to do |
+| SRS-04 | The rover shall read the 8x8 infrared thermal sensor at least 2 times per second and detect a heat source above a defined temperature threshold. | Place a warm object in front of the sensor and verify the thermal readings update at least every 500 ms and trigger detection. | Need to do |
+| SRS-05 | The rover shall sample the microphone using the ATmega ADC and detect a sound event when the measured amplitude exceeds a defined threshold. | Compare quiet conditions with a loud voice, clap, or tap and verify only the louder signal triggers detection. | Need to do |
 
 
-| ID | Requirement | How Validated | Status |
+| ID | Requirement | How Validated | Current Status |
 |---|---|---|---|
-| HRS-01 | The ATmega328PB shall operate at 16 MHz and interface with the rover sensors, motor drivers, LCD, and ESP32. | Run the integrated firmware and verify communication with each connected subsystem. | In Progress |
-| HRS-02 | The thermal subsystem shall provide an 8x8 thermal image and update at least twice per second. | Read all 64 AMG8833 pixels and verify values change when a warm object is introduced. | Validated |
-| HRS-03 | The ultrasonic sensor shall measure obstacles from approximately 10 cm to 100 cm. | Place an object at known distances and compare the sensor reading with the measured distance. | Validated |
-| HRS-04 | The microphone subsystem shall provide an analog signal that can be sampled by the ATmega ADC for sound detection. | Record ADC values during quiet and loud conditions and verify a measurable amplitude difference. | Validated |
-| HRS-05 | The drive system shall use four DC gear motors controlled as independent left and right pairs using two TB6612FNG drivers with forward, reverse, stop, and PWM speed control. | Test both sides forward and backward and measure PWM duty cycles with an oscilloscope. | Validated |
-| HRS-06 | The rover shall use an ST7735 color LCD capable of displaying rover status and detection alerts. | Display the required screens and verify the text is readable. | Validated |
-| HRS-07 | The ESP32 shall communicate with the ATmega over UART and provide Wi-Fi communication with the browser interface. | Send known UART messages and verify communication between the ESP32, ATmega, and browser. | In Progress |
-| HRS-08 | A portable 5 V USB charger shall power the rover's 5 V rail, including the ATmega and TB6612 VCC/VM inputs. All devices shall share a common ground. | Verify the rover electronics and motors operate from the portable charger and confirm the 3.3 V regulator output. | In Progress |
-| HRS-09 | All electronics shall be securely mounted to the chassis with sensors unobstructed and the LCD visible. | Inspect the completed rover and operate it in each direction while checking that all hardware remains secure. | Validated |
+| HRS-01 | The drive system shall use 4 DC motors arranged as 2 left-side and 2 right-side motors. Each side shall support forward and reverse motion, and motor speed shall be controllable using PWM from approximately 30% to 90% duty cycle. | Record a video of both motor pairs moving forward and backward and measure PWM duty cycles of approximately 31%, 63%, and 90% with an oscilloscope. | Validated |
+| HRS-02 | The rover shall use an LCD with at least 128x128 pixel resolution capable of displaying rover status messages and the "PERSON FOUND" alert. | Display the required rover states and photograph the LCD to verify that the text is readable. | Need to do |
+| HRS-03 | The ultrasonic sensor shall measure obstacles over a range of approximately 10 cm to 100 cm. | Place an object at known distances such as 10 cm, 20 cm, 50 cm, and 100 cm and compare the measured values. | need to do |
+| HRS-04 | The infrared thermal sensor shall provide an 8x8 array containing 64 temperature measurements and update at least 2 times per second. | Read all 64 temperature values and verify the values change when a warm object is moved through the sensor's field of view. | Need to do |
+| HRS-05 | The microphone shall produce an analog output that can be measured by the ATmega ADC and shall produce a clearly different signal amplitude between quiet conditions and a nearby loud voice, clap, or tap. | Record ADC readings during quiet and loud conditions and compare the measured amplitudes. | Need to do |
+
+## Validation Evidence
+
+- HRS-01: motor-direction video and oscilloscope measurements at approximately 31%, 63%, and 90% PWM duty cycle
+- HRS-02: LCD status-screen photos
+- HRS-03: ultrasonic distance measurements
+- HRS-04: 8x8 thermal sensor readings or heat-map image
+- HRS-05: microphone ADC readings during quiet and loud conditions
+- SRS-01: movement-command test
+- SRS-02: LCD state-change test
+- SRS-03: automatic obstacle-stop test
+- SRS-04: thermal detection test
+- SRS-05: sound-detection threshold test
 
 
 | Course Requirement | How the Project Fulfills It |
