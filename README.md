@@ -211,7 +211,7 @@ Block Diagram
 | ID | Software Requirement | How Validated | Current Status |
 |---|---|---|---|
 | SRS-01 | The firmware shall respond to forward, backward, left, right, and stop commands within 500 ms of receiving the command. | Send each of the 5 commands and verify the correct motor action occurs within 500 ms. | Need to Do |
-| SRS-02 | The firmware shall read the ultrasonic sensor at least once every 200 ms. | Command forward motion, place an object 100 cm, and verify the ultrasonic sensor readings update accurately and in real time. | Need to Do |
+| SRS-02 | The firmware shall read the ultrasonic sensor at least once every 200 ms. | Command forward motion, place an object 30 cm, and verify the ultrasonic sensor readings update accurately and in real time. | Need to Do |
 | SRS-03 | The firmware shall read the 8x8 thermal sensor at least 2 times per second and trigger a detection when a measured temperature exceeds the selected threshold. | Place a warm object in front of the thermal sensor and verify a detection is triggered within 500 ms. | Need to Do |
 | SRS-04 | The firmware shall sample the microphone at least 100 times per second and trigger a sound event when the measured ADC amplitude exceeds the selected threshold. | Generate quiet and loud sounds and verify only the loud sound triggers the detection state. | Need to Do |
 | SRS-05 | The firmware shall update the LCD within 500 ms of a rover-state change and display "PERSON FOUND" when either the thermal or sound detection condition is triggered. | Trigger the thermal and microphone detection conditions and verify the LCD changes to "PERSON FOUND" within 500 ms. | Need to Do |
