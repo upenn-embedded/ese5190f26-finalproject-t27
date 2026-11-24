@@ -22,3 +22,5 @@
 *.atsuo
 
 *.DS_Store
+
+.vscode/
