@@ -228,11 +228,6 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 | HRS-09 | All electronics shall be securely mounted to the chassis with sensors unobstructed and the LCD visible. | Inspect the completed rover and operate it in each direction while checking that all hardware remains secure. | Pending Chassis |
 
 
-
-```text
-
-
-
 | Course Requirement | How the Project Fulfills It |
 |---|---|
 | Power Management | Portable 5 V supply, separate 3.3 V regulation, and motor/logic power distribution. |
