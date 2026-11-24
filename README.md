@@ -230,7 +230,6 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 
 | Course Requirement | How the Project Fulfills It |
 |---|---|
-| Power Management | Portable 5 V supply, separate 3.3 V regulation, and motor/logic power distribution. |
 | Timers / PWM | Timer-generated PWM controls motor speed and ultrasonic timing. |
 | Interrupts | Interrupts/timers are used for time-sensitive sensor and motor functions. |
 | Advanced Topic | ESP32 Wi-Fi communication and browser-based telemetry/control. |
