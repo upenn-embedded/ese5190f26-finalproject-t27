@@ -11,6 +11,8 @@
 
 void MIC_init(void);
 void MIC_process(void);
-void MIC_getamplitude(int *amplitude);
+
+// Returns 1 if a new measurement was retrieved.
+uint8_t MIC_getamplitude(int *amplitude);
 
 #endif

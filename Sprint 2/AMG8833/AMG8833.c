@@ -75,6 +75,8 @@ AMG_Status AMG_init()
         delayms(250); // delay 2 frame
         return AMG_OK;
     }
+
+    return AMG_ERROR_INIT;
 }
 
 AMG_Status Get_AMG_Thermistor(float *data)

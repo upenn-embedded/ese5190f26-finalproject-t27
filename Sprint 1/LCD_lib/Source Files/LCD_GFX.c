@@ -206,7 +206,7 @@ void LCD_setScreen(uint16_t color)
 * @brief		Draw a string starting at the point with foreground and background colors
 * @note
 *****************************************************************************/
-void LCD_drawString(uint8_t x, uint8_t y, char* str, uint16_t fg, uint16_t bg)
+void LCD_drawString(uint8_t x, uint8_t y, const char *str, uint16_t fg, uint16_t bg)
 {
     while (*str != '\0')
     {

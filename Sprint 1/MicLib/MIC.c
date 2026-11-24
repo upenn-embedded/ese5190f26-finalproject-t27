@@ -1,5 +1,5 @@
-
 #include "MIC.h"
+#include <stddef.h>
 
 static volatile uint16_t mic_min = 1023;
 static volatile uint16_t mic_max = 0;
@@ -17,25 +17,22 @@ MIC_init(void) {
     // Configure ADC input
     //---------------------------------------------
 
-    // Select ADC channel, AVCC reference
+    // Select ADC0, AVCC voltage reference
     ADMUX = (1 << REFS0) | MIC_ADC_CHANNEL;
 
     // Disable digital input on ADC0
     DIDR0 |= (1 << ADC0D);
 
-    // Select lower ADC channels (ATmega2560)
-    ADCSRB &= ~(1 << MUX5);
-
     //---------------------------------------------
     // Configure ADC
     //---------------------------------------------
 
+    // Free-running mode
+    ADCSRB = 0;
+
     // Enable ADC, auto trigger, ADC interrupt
     // Prescaler 128
     ADCSRA = (1 << ADEN) | (1 << ADATE) | (1 << ADIE) | (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
-
-    // Free-running mode
-    ADCSRB &= ~((1 << ADTS2) | (1 << ADTS1) | (1 << ADTS0));
 
     //---------------------------------------------
     // Initialize measurements
@@ -60,9 +57,10 @@ MIC_init(void) {
 
 void
 MIC_process(void) {
-    uint16_t amplitude;
+    uint16_t amplitude = 0;
     uint8_t ready = 0;
 
+    // Atomically retrieve latest ISR measurement
     ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
         if (mic_data_ready) {
             amplitude = mic_sample_amplitude;
@@ -72,17 +70,21 @@ MIC_process(void) {
     }
 
     if (ready) {
-        mic_amplitude = amplitude;
+        mic_amplitude = (int) amplitude;
         mic_result_ready = 1;
     }
 }
 
-void
+uint8_t
 MIC_getamplitude(int *amplitude) {
-    if (mic_result_ready && amplitude != 0) {
-        *amplitude = mic_amplitude;
-        mic_result_ready = 0;
+    if (amplitude == NULL || !mic_result_ready) {
+        return 0;
     }
+
+    *amplitude = mic_amplitude;
+    mic_result_ready = 0;
+
+    return 1;
 }
 
 //---------------------------------------------

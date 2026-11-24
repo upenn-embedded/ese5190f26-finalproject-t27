@@ -6,7 +6,7 @@
 
 #include "US.h"
 
-static volatile enum US_status sensor_stat = US_idle;
+static volatile US_status sensor_stat = US_idle;
 static volatile uint16_t sensor_start_time = 0;
 static volatile uint16_t sensor_end_time =0;
 static volatile uint16_t sensor_distance_cm =0;
