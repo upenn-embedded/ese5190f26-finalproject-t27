@@ -329,8 +329,8 @@ ISR(USART0_RX_vect)
    }
    if(uart_rxlen == 3)
    {
-        jackhead_x = (int8_t)uart_rx_buff[2];
-        jackhead_y = (int8_t)uart_rx_buff[3];
+        jackhead_x = (int)(int8_t)uart_rx_buff[2];
+        jackhead_y = (int)(int8_t)uart_rx_buff[3];
         uart_rxlen = 0;
         return;
    }
