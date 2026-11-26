@@ -263,6 +263,7 @@ Photos and videos should be included for:
 - Final integrated rover
 
 Note that below are photos for the motor requirements and there are videos for the other requirements in the github under MVP
+
 <img width="3024" height="4032" alt="IMG_0654" src="https://github.com/user-attachments/assets/d79e05d1-fb01-427f-86a4-cf13906d7c7e" />
 <img width="1170" height="2532" alt="Thermal Camera" src="https://github.com/user-attachments/assets/8e62feb1-3437-4bcd-b523-f6a8e1d16173" />
 
