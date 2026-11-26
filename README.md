@@ -289,6 +289,7 @@ Microphone_Test
 
 Link for demo video:
 
+[github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/MVP_DEMO_ANNO.mp4](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/MVP_DEMO_ANNO.mp4)
 
 Presentation Slides
 [ESE 5190 MVP T27.pdf](https://github.com/user-attachments/files/35369985/ESE.5190.MVP.T27.pdf)
