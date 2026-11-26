@@ -271,6 +271,12 @@ Note that below are photos for the motor requirements and there are videos for t
 <img width="4032" height="3024" alt="MotorTest_OCRA=160" src="https://github.com/user-attachments/assets/482cffbf-eb19-4405-a4aa-288456e50977" />
 <img width="4032" height="3024" alt="MotorTest_OCRA=230" src="https://github.com/user-attachments/assets/8aee1a87-c822-4fb7-b634-0f9d2bb78b90" />
 <img width="4032" height="3024" alt="MotorTest_OCRA=80" src="https://github.com/user-attachments/assets/71548f6e-0b87-4aff-898a-0308ee4b17a6" />
+<img width="1170" height="2532" alt="Ultrasonic_Sensor" src="https://github.com/user-attachments/assets/3bd69617-461d-43a1-8f99-b375b273bc4c" />
+
+<img width="1170" height="2532" alt="Microphone_Test" src="https://github.com/user-attachments/assets/b90a412f-f7a4-4cff-ad95-6e43fb876939" />
+<img width="1170" height="2532" alt="Ultrasonic_Sensor" src="https://github.com/user-attachments/assets/353d39ab-5954-4e28-b5db-8ee1df7007e4" />
+
+
 
 Presentation Slides
 [ESE 5190 MVP T27.pdf](https://github.com/user-attachments/files/35369985/ESE.5190.MVP.T27.pdf)
