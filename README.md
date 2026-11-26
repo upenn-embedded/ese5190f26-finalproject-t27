@@ -188,14 +188,17 @@ Complete 2/3 sensor modules and basic display setup. Waiting for arrival of othe
 ## Sprint Review #2
 
 ### Last week's progress
+
 1.Complete PWM motor control hardware and firmware for forward, reverse, left, right, and stop functionality (HRS-05, SRS-07)
 2.Complete AMG8833 thermal sensor hardware and firmware, including 8x8 thermal array readings over I2C (HRS-02, SRS-02)
 3.Complete and test the 3.3V power module for low-voltage components (HRS-08)
 
 ### Current state of project
+
 Complete all three sensor modules, motor control, LCD setup, and power module. Individual components are functional.
 
 ### Next week's plan
+
 1.Integrate thermal, ultrasonic, and microphone sensor firmware so all three sensors operate together on the rover
 2.Integrate sensor detection with motor control and LCD feedback, including obstacle stopping and "PERSON FOUND" alerts
 3.Assemble the components on the rover chassis and complete Wi-Fi control/telemetry for the MVP demonstration
@@ -203,28 +206,24 @@ Complete all three sensor modules, motor control, LCD setup, and power module. I
 ## MVP Demo
 
 Block Diagram
-<img width="1269" height="952" alt="image" src="https://github.com/user-attachments/assets/a028716c-1d48-4be3-82ae-802de38edba1" />
 
+![1795717656162](image/README/1795717656162.png)
 
+| ID     | Software Requirement                                                                                                                                               | How Validated                                                                                                                | Current Status |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| SRS-01 | The firmware shall respond to forward, backward, left, right, and stop commands within 1s of receiving the command.                                                | Send each of the 5 commands and verify the correct motor action occurs within 500 ms.                                        | Completed      |
+| SRS-02 | The firmware shall read the ultrasonic sensor at least once every 200 ms.                                                                                          | Command forward motion, place an object 30 cm, and verify the ultrasonic sensor readings update accurately and in real time. | Completed      |
+| SRS-03 | The firmware shall read the 8x8 thermal sensor at least 2 times per second and trigger a detection when a measured temperature exceeds the selected threshold.     | Place a warm object in front of the thermal sensor and verify a detection is triggered within 500 ms.                        | Completed      |
+| SRS-04 | The firmware shall sample the microphone at least 100 times per second and trigger a sound event when the measured ADC amplitude exceeds the selected threshold.   | Generate quiet and loud sounds and verify only the loud sound triggers the detection state.                                  | Completed      |
+| SRS-05 | The firmware shall update the LCD within 1 s of a rover-state change and display "PERSON FOUND" when either the thermal or sound detection condition is triggered. | Trigger the thermal and microphone detection conditions and verify the LCD changes to "PERSON FOUND" within 500 ms.          | Completed      |
 
-
-| ID | Software Requirement | How Validated | Current Status |
-|---|---|---|---|
-| SRS-01 | The firmware shall respond to forward, backward, left, right, and stop commands within 1s of receiving the command. | Send each of the 5 commands and verify the correct motor action occurs within 500 ms. | Completed |
-| SRS-02 | The firmware shall read the ultrasonic sensor at least once every 200 ms. | Command forward motion, place an object 30 cm, and verify the ultrasonic sensor readings update accurately and in real time. | Completed |
-| SRS-03 | The firmware shall read the 8x8 thermal sensor at least 2 times per second and trigger a detection when a measured temperature exceeds the selected threshold. | Place a warm object in front of the thermal sensor and verify a detection is triggered within 500 ms. | Completed |
-| SRS-04 | The firmware shall sample the microphone at least 100 times per second and trigger a sound event when the measured ADC amplitude exceeds the selected threshold. | Generate quiet and loud sounds and verify only the loud sound triggers the detection state. | Completed |
-| SRS-05 | The firmware shall update the LCD within 1 s of a rover-state change and display "PERSON FOUND" when either the thermal or sound detection condition is triggered. | Trigger the thermal and microphone detection conditions and verify the LCD changes to "PERSON FOUND" within 500 ms. | Completed |
-
-
-| ID | Hardware Requirement | How Validated | Current Status |
-|---|---|---|---|
-| HRS-01 | The motor-driver hardware shall accept PWM motor-control signals between approximately 30% and 90% duty cycle. | Measure PWM signals of approximately 31%, 63%, and 90% duty cycle using an oscilloscope. | Completed |
-| HRS-02 | The drive hardware shall use 4 DC motors arranged as 2 left-side and 2 right-side motors, and each side shall support forward and reverse rotation. | Run each motor pair forward and backward for at least 3 seconds and record a video showing the direction of all 4 motors. | Completed |
-| HRS-03 | The ultrasonic sensor hardware shall provide usable distance measurements between 10 cm and 100 cm with an error of no more than 5 cm. | Place an object at 10 cm, 20 cm, 50 cm, and 100 cm and compare the sensor reading with the measured distance. | Completed |
-| HRS-04 | The thermal sensor hardware shall provide an 8x8 array of 64 temperature readings and update at least 2 times per second. | Read all 64 values and verify that a warm object causes a visible temperature change in the array within 500 ms. | Completed |
-| HRS-05 | The microphone hardware shall provide an analog signal readable by the ATmega ADC and show at least a 20% increase in amplitude between quiet conditions and a nearby clap or loud voice. | Record ADC amplitude during quiet conditions and during a clap or loud voice and compare the two values. | Completed |
-
+| ID     | Hardware Requirement                                                                                                                                                                      | How Validated                                                                                                             | Current Status |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| HRS-01 | The motor-driver hardware shall accept PWM motor-control signals between approximately 30% and 90% duty cycle.                                                                            | Measure PWM signals of approximately 31%, 63%, and 90% duty cycle using an oscilloscope.                                  | Completed      |
+| HRS-02 | The drive hardware shall use 4 DC motors arranged as 2 left-side and 2 right-side motors, and each side shall support forward and reverse rotation.                                       | Run each motor pair forward and backward for at least 3 seconds and record a video showing the direction of all 4 motors. | Completed      |
+| HRS-03 | The ultrasonic sensor hardware shall provide usable distance measurements between 10 cm and 100 cm with an error of no more than 5 cm.                                                    | Place an object at 10 cm, 20 cm, 50 cm, and 100 cm and compare the sensor reading with the measured distance.             | Completed      |
+| HRS-04 | The thermal sensor hardware shall provide an 8x8 array of 64 temperature readings and update at least 2 times per second.                                                                 | Read all 64 values and verify that a warm object causes a visible temperature change in the array within 500 ms.          | Completed      |
+| HRS-05 | The microphone hardware shall provide an analog signal readable by the ATmega ADC and show at least a 20% increase in amplitude between quiet conditions and a nearby clap or loud voice. | Record ADC amplitude during quiet conditions and during a clap or loud voice and compare the two values.                  | Completed      |
 
 - HRS-01 validates PWM motor speed control using the oscilloscope.
 - HRS-02 validates the 4-motor drive hardware and forward/reverse direction.
@@ -237,18 +236,16 @@ Block Diagram
 - SRS-04 validates sound-event detection.
 - SRS-05 validates LCD status and "PERSON FOUND" behavior.
 
-
-| Course Requirement | How the Project Fulfills It |
-|---|---|
-| Timers / PWM | Timer-generated PWM controls motor speed and ultrasonic timing. |
-| Interrupts | Interrupts/timers are used for time-sensitive sensor and motor functions. |
-| Advanced Topic | ESP32 Wi-Fi communication and browser-based telemetry/control. |
-| Two Output Devices | Four DC motors and ST7735 LCD. |
-| Two Input Devices | AMG8833 thermal sensor, ultrasonic sensor, and microphone. |
-| Analog Sensor | MAX4466 microphone produces an analog signal read by the ATmega ADC. |
-| I2C / SPI | AMG8833 uses I2C and the LCD uses a serial display interface. |
+| Course Requirement       | How the Project Fulfills It                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Timers / PWM             | Timer-generated PWM controls motor speed and ultrasonic timing.                                        |
+| Interrupts               | Interrupts/timers are used for time-sensitive sensor and motor functions.                              |
+| Advanced Topic           | ESP32 Wi-Fi communication and browser-based telemetry/control.                                         |
+| Two Output Devices       | Four DC motors and ST7735 LCD.                                                                         |
+| Two Input Devices        | AMG8833 thermal sensor, ultrasonic sensor, and microphone.                                             |
+| Analog Sensor            | MAX4466 microphone produces an analog signal read by the ATmega ADC.                                   |
+| I2C / SPI                | AMG8833 uses I2C and the LCD uses a serial display interface.                                          |
 | Complexity / Integration | Motors, multiple sensors, LCD, ESP32, power system, and browser interface operate as one rover system. |
-
 
 Photos and videos should be included for:
 
@@ -264,23 +261,37 @@ Photos and videos should be included for:
 
 Note that below are photos for the motor requirements and there are videos for the other requirements in the github under MVP
 
-<img width="3024" height="4032" alt="IMG_0654" src="https://github.com/user-attachments/assets/d79e05d1-fb01-427f-86a4-cf13906d7c7e" />
-<img width="1170" height="2532" alt="Thermal Camera" src="https://github.com/user-attachments/assets/8e62feb1-3437-4bcd-b523-f6a8e1d16173" />
+![1795717719442](image/README/1795717719442.jpg)
 
+Thermal Camera
 
-<img width="4032" height="3024" alt="MotorTest_OCRA=160" src="https://github.com/user-attachments/assets/482cffbf-eb19-4405-a4aa-288456e50977" />
-<img width="4032" height="3024" alt="MotorTest_OCRA=230" src="https://github.com/user-attachments/assets/8aee1a87-c822-4fb7-b634-0f9d2bb78b90" />
-<img width="4032" height="3024" alt="MotorTest_OCRA=80" src="https://github.com/user-attachments/assets/71548f6e-0b87-4aff-898a-0308ee4b17a6" />
-<img width="1170" height="2532" alt="Ultrasonic_Sensor" src="https://github.com/user-attachments/assets/3bd69617-461d-43a1-8f99-b375b273bc4c" />
+![1795717746860](image/README/1795717746860.jpg)
 
-<img width="1170" height="2532" alt="Microphone_Test" src="https://github.com/user-attachments/assets/b90a412f-f7a4-4cff-ad95-6e43fb876939" />
-<img width="1170" height="2532" alt="Ultrasonic_Sensor" src="https://github.com/user-attachments/assets/353d39ab-5954-4e28-b5db-8ee1df7007e4" />
+MotorTest_OCRA=160
 
+![1795717793688](image/README/1795717793688.jpg)
+
+MotorTest_OCRA=230
+
+![1795717847376](image/README/1795717847376.jpg)
+
+MotorTest_OCRA=80
+
+![1795717871180](image/README/1795717871180.jpg)
+
+Ultrasonic_Sensor
+
+![1795717906575](image/README/1795717906575.jpg)
+
+Microphone_Test
+
+![1795717930279](image/README/1795717930279.jpg)
+
+Link for demo video:
 
 
 Presentation Slides
 [ESE 5190 MVP T27.pdf](https://github.com/user-attachments/files/35369985/ESE.5190.MVP.T27.pdf)
-
 
 ## Final Report
 
