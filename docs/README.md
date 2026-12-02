@@ -5,7 +5,7 @@
 ## Video
 
 // TODO change to drive link
-{% include youtube.html id="S4be1K6JF78" %}
+{% include gdrive.html id="S4be1K6JF78" %}
 
 - The video must demonstrate your project’s key functionality.
 - The video must be 5 minutes or less.
