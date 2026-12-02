@@ -1,67 +1,152 @@
-# Final Report 
-
 ---
+layout: default
+---
+
+<section class="hero">
+  <div class="eyebrow">ESE 5190 · Team 27 · At Capacity</div>
+  <h1>Search &amp; Rescue Rover</h1>
+  <p class="hero-copy">A remote-controlled rover designed to search hazardous spaces, detect signs of life, and keep human responders out of harm's way.</p>
+  <div class="tag-list" aria-label="Project features">
+    <span>Thermal sensing</span>
+    <span>Sound detection</span>
+    <span>Obstacle avoidance</span>
+    <span>Wi-Fi control</span>
+  </div>
+</section>
+
+<nav class="page-nav" aria-label="Report sections">
+  <a href="#video">Video</a>
+  <a href="#images">Images</a>
+  <a href="#specification-results">Results</a>
+  <a href="#conclusion">Conclusion</a>
+</nav>
 
 ## Video
 
-// TODO change to drive link
+<p class="section-lead">See the rover's key sensing, control, and safety features working together.</p>
+
 {% include gdrive.html id="S4be1K6JF78" %}
 
-- The video must demonstrate your project’s key functionality.
-- The video must be 5 minutes or less.
-- Ensure your video link is accessible to the teaching team. Unlisted YouTube videos or Google Drive uploads with Penn Engineering account access work well.
-- Points will be removed if the audio quality is poor - say, if you filmed your video in a noisy electrical engineering lab.
-
----
+> **Final video checklist**
+> - Demonstrate the project's key functionality in five minutes or less.
+> - Make sure the link is accessible to the teaching team.
+> - Record in a quiet environment so the narration is easy to understand.
 
 ## Images
 
-### Final Project Images
-### Progress Photos
+<p class="section-lead">The integrated rover and a closer look at its onboard electronics.</p>
 
-|||
-|-|-|
-| ![Closeup](images/MVP_Closeup.jpeg) | ![Further Away](images/MVP_Further.png) |
+<div class="photo-grid">
+  <figure>
+    <a href="images/MVP_Further.png">
+      <img src="images/MVP_Further.png" alt="Full view of the search and rescue rover" loading="lazy">
+    </a>
+    <figcaption>Integrated rover</figcaption>
+  </figure>
+  <figure>
+    <a href="images/MVP_Closeup.jpeg">
+      <img src="images/MVP_Closeup.jpeg" alt="Close-up view of the rover electronics" loading="lazy">
+    </a>
+    <figcaption>Electronics close-up</figcaption>
+  </figure>
+</div>
 
-- Include photos of your device from a few angles.
-- If you have a casework, show the exterior and interior (where the good EE bits are!)
-
----
+> **Photo checklist:** Add final views from several angles, including both the exterior and the electronics inside the enclosure.
 
 ## Specification Results
 
-### SRS
+<p class="section-lead">Validation of the rover's sensing, movement, and feedback systems.</p>
 
-- Based on your quantified system performance, comment on how you achieved or fell short of your expected software requirements.
-- Validate at least three software requirements, showing how you tested and your proof of work (videos, images, logic analyzer/oscilloscope captures, etc.).
+### Software Requirements
 
-- SRS-01 validates rover movement commands.
-- SRS-02 validates automatic obstacle stopping.
-- SRS-03 validates thermal-based human detection.
-- SRS-04 validates sound-event detection.
-- SRS-05 validates LCD status and "PERSON FOUND" behavior.
+<div class="requirement-grid" markdown="1">
 
-### HRS
+<article class="requirement-card" markdown="1">
+#### <span class="req-id">SRS-01</span> Rover control
 
-- Based on your quantified system performance, comment on how you achieved or fell short of your expected hardware requirements.
-- Validate at least three hardware requirements, showing how you tested and your proof of work (videos, images, logic analyzer/oscilloscope captures, etc.).
+Validates forward, reverse, left, right, and stop commands.
+</article>
 
-- HRS-01 validates PWM motor speed control using the oscilloscope.
-- HRS-02 validates the 4-motor drive hardware and forward/reverse direction.
-- HRS-03 validates ultrasonic distance sensing.
-- HRS-04 validates the 8x8 thermal sensor.
-- HRS-05 validates the analog microphone hardware.
+<article class="requirement-card" markdown="1">
+#### <span class="req-id">SRS-02</span> Obstacle safety
 
----
+Validates automatic stopping when an obstacle enters the safety range.
+</article>
+
+<article class="requirement-card" markdown="1">
+#### <span class="req-id">SRS-03</span> Thermal detection
+
+Validates detection of a potential person from the thermal sensor data.
+</article>
+
+<article class="requirement-card" markdown="1">
+#### <span class="req-id">SRS-04</span> Sound detection
+
+Validates detection of sound events above the configured threshold.
+</article>
+
+<article class="requirement-card" markdown="1">
+#### <span class="req-id">SRS-05</span> Status display
+
+Validates LCD status updates and the **PERSON FOUND** alert behavior.
+</article>
+
+</div>
+
+> **Validation needed:** For at least three software requirements, report the measured result and include proof such as a video, photo, log, or oscilloscope capture.
+
+### Hardware Requirements
+
+<div class="requirement-grid" markdown="1">
+
+<article class="requirement-card" markdown="1">
+#### <span class="req-id hardware">HRS-01</span> Motor PWM
+
+Validates PWM motor speed control using an oscilloscope.
+</article>
+
+<article class="requirement-card" markdown="1">
+#### <span class="req-id hardware">HRS-02</span> Drive system
+
+Validates forward and reverse operation of the four-motor drivetrain.
+</article>
+
+<article class="requirement-card" markdown="1">
+#### <span class="req-id hardware">HRS-03</span> Distance sensing
+
+Validates ultrasonic measurements across the required operating range.
+</article>
+
+<article class="requirement-card" markdown="1">
+#### <span class="req-id hardware">HRS-04</span> Thermal array
+
+Validates acquisition of the 8×8 thermal sensor data.
+</article>
+
+<article class="requirement-card" markdown="1">
+#### <span class="req-id hardware">HRS-05</span> Audio input
+
+Validates the microphone's analog output and ADC response.
+</article>
+
+</div>
+
+> **Validation needed:** For at least three hardware requirements, report the measured result and include proof such as a video, photo, log, or oscilloscope capture.
 
 ## Conclusion
 
-- Reflect on your project. Some questions to address:
-    - What did you learn from it?
-    - What went well?
-    - What accomplishments are you proud of?
-    - What did you learn/gain from this experience?
-    - Did you have to change your approach?
-    - What could have been done differently?
-    - Did you encounter obstacles that you didn’t anticipate?
-    - What could be the next step for this project?
+<p class="section-lead">Reflect on the finished rover, the engineering process, and where the project could go next.</p>
+
+Use this section to discuss:
+
+- what the team learned and which accomplishments you are most proud of;
+- what worked well and what had to change during development;
+- any unexpected technical or project-management obstacles;
+- what you would do differently with more time; and
+- the most promising next step for the rover.
+
+<footer class="report-footer">
+  <strong>Team At Capacity</strong>
+  <span>Yen-Chang Lee · Nikhil Sheth · Daniel Price</span>
+  <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t27">View the project on GitHub →</a>
+</footer>

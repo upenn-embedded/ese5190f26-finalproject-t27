@@ -1,5 +1,6 @@
 title: Search and Rescue RC Car
-description: "ESE5190 Final Project - Team: At Capacity"
+description: "ESE 5190 Final Project · Team At Capacity"
 remote_theme: pages-themes/midnight@v0.2.0
+show_downloads: false
 plugins:
-- jekyll-remote-theme # add this line to the plugins list if you already have one
+- jekyll-remote-theme
