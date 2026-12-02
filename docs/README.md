@@ -19,6 +19,10 @@
 ### Final Project Images
 ### Progress Photos
 
+|||
+|-|-|
+| ![Closeup](images/MVP_Closeup.jpeg) | ![Further Away](images/MVP_Further.png) |
+
 - Include photos of your device from a few angles.
 - If you have a casework, show the exterior and interior (where the good EE bits are!)
 
@@ -31,10 +35,22 @@
 - Based on your quantified system performance, comment on how you achieved or fell short of your expected software requirements.
 - Validate at least three software requirements, showing how you tested and your proof of work (videos, images, logic analyzer/oscilloscope captures, etc.).
 
+- SRS-01 validates rover movement commands.
+- SRS-02 validates automatic obstacle stopping.
+- SRS-03 validates thermal-based human detection.
+- SRS-04 validates sound-event detection.
+- SRS-05 validates LCD status and "PERSON FOUND" behavior.
+
 ### HRS
 
 - Based on your quantified system performance, comment on how you achieved or fell short of your expected hardware requirements.
 - Validate at least three hardware requirements, showing how you tested and your proof of work (videos, images, logic analyzer/oscilloscope captures, etc.).
+
+- HRS-01 validates PWM motor speed control using the oscilloscope.
+- HRS-02 validates the 4-motor drive hardware and forward/reverse direction.
+- HRS-03 validates ultrasonic distance sensing.
+- HRS-04 validates the 8x8 thermal sensor.
+- HRS-05 validates the analog microphone hardware.
 
 ---
 
