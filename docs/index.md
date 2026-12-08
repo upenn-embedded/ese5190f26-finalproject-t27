@@ -41,7 +41,7 @@ layout: default
   </article>
 </div>
 
-The final presentation describes a single **5 V, 2 A portable charger** powering the assembled rover. This differs from the original proposal's planned 9 V motor / 5 V / 3.3 V supply arrangement; The currently recorded measurement is a power-bank output display reading of 5V and 0.2A.
+The final presentation describes a single **5 V, 2 A portable charger** powering the assembled rover.
 
 ## Video
 
