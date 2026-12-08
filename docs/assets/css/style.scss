@@ -11,7 +11,7 @@
   --text: #e4e7e7;
   --muted: #a9b0b2;
   --accent: #72b8b1;
-  --content-width: 900px;
+  --content-width: 1100px;
 }
 
 html {
@@ -119,18 +119,18 @@ h3 {
 }
 
 .hero {
-  margin: 2rem 0 1.5rem;
-  padding: 2.25rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 3rem 3.5rem;
   border: 1px solid var(--border);
   border-top: 4px solid var(--accent);
   background: var(--panel);
 }
 
 .hero h1 {
-  max-width: 720px;
+  max-width: 950px;
   margin: 0.4rem 0 0.8rem;
   color: #fff;
-  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-size: 3.75rem;
   font-weight: 650;
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -147,7 +147,7 @@ h3 {
 }
 
 .hero-copy {
-  max-width: 670px;
+  max-width: 780px;
   margin: 0 0 1.5rem;
   color: #c8cecf;
   font-size: 1.05rem;
@@ -201,7 +201,7 @@ h3 {
 }
 
 .section-lead {
-  max-width: 720px;
+  max-width: 850px;
   margin: -0.25rem 0 1.5rem;
   color: var(--muted);
   font-size: 1rem;
@@ -222,6 +222,29 @@ h3 {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+.system-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: var(--border);
+}
+
+.system-grid article {
+  padding: 1.25rem;
+  background: var(--panel);
+}
+
+.system-grid h3 {
+  margin: 0;
+}
+
+.system-grid p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .photo-grid {
@@ -381,9 +404,14 @@ blockquote ul {
     padding: 1.5rem 1.2rem;
   }
 
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
   .photo-grid,
   .requirement-grid,
-  .evidence-gallery {
+  .evidence-gallery,
+  .system-grid {
     grid-template-columns: 1fr;
   }
 
