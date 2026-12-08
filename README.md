@@ -363,7 +363,11 @@ The final photographs show the externally visible components; the prototype clos
 
 #### HRS-03 Distance sensing
 
-**Target:** Read 10–100 cm with error no greater than 5 cm at 10, 20, 50, and 100 cm. The final presentation says the team placed an object at all four distances and checked readings against a ruler. The [ultrasonic test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Ultrasonic_Test.jpg) displays 30 cm; a [second test frame](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/IMG_4787.png) displays 11 cm. 
+**Target:** Read 10–100 cm with error no greater than 5 cm at 10, 20, 50, and 100 cm. The final presentation says the team placed an object at all four distances and checked readings against a ruler. The [ultrasonic test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Ultrasonic_Test.jpg) displays 30 cm; a [second test frame](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/IMG_4787.png) displays 11 cm. The image below shows exactly this.
+
+<img width="666" height="1020" alt="HRS03" src="https://github.com/user-attachments/assets/d7b928c7-3e1d-48f3-9558-1d525e092168" />
+
+
 
 #### HRS-04 Thermal array
 
@@ -371,7 +375,10 @@ The final photographs show the externally visible components; the prototype clos
 
 #### HRS-05 Audio input
 
-**Target:** At least a 20% ADC-amplitude increase between quiet and clap/voice conditions. The final presentation reports a clear amplitude jump; the [microphone test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) show a waveform.
+**Target:** At least a 20% ADC-amplitude increase between quiet and clap/voice conditions. The final presentation reports a clear amplitude jump; the [microphone test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) show a waveform. The image below shows the at least 20% amplitude increase between quiet and voice conditions.
+
+<img width="960" height="1342" alt="HRS05" src="https://github.com/user-attachments/assets/5ef79e48-3c4b-46f1-bc4c-6f8f5c17c544" />
+
 
 [![Oscilloscope measurement at OCR 80 showing 31.64 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_80.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_80.jpg)
 OCR 80 · 31.64% duty
