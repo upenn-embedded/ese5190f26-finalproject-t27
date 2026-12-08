@@ -294,7 +294,6 @@ Link for demo video:
 Presentation Slides
 [ESE 5190 MVP T27.pdf](https://github.com/user-attachments/files/35369985/ESE.5190.MVP.T27.pdf)
 
-
 ## Final Report
 
 ### 1. Video
@@ -321,7 +320,6 @@ Final rover · right
 Earlier prototype · electronics
 
 The final photographs show the externally visible components; the prototype close-up shows the wiring before final assembly. An interior photo of the finished assembly would document its final wiring more clearly.
-
 
 ### 3. Results
 
@@ -352,7 +350,6 @@ The final photographs show the externally visible components; the prototype clos
 #### SRS-05 Status display
 
 **Target:** Update the LCD within 1 s of a state change and show a detection alert (test plan: within 500 ms). The MVP requirement and [MVP LCD code](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/Code/newmain.c) say  **PERSON FOUND** ; the team reports that the final display used  **OBJECT DETECTED** . The final presentation reports boot, status, obstacle, and alert screens. The [MVP demo video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/MVP_DEMO_ANNO.mp4) provides context, but no timed transition or clearly labeled final alert capture is saved.
-
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
@@ -385,7 +382,6 @@ OCR 160 · 62.89% duty
 [![Oscilloscope measurement at OCR 230 showing 90.23 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)
 OCR 230 · 90.23% duty
 
-
 ### 4. Conclusion
 
 As a team, we are proud of how the final rover turned out. It came out looking similar to our initial prototype, both in terms of aesthetics and functionality. We did not need to make any sacrifices for our final product! We are also proud of the interface we built for controlling the rover. It is intuitive to use and presents all of our sensor data without appearing too noisy.
@@ -393,3 +389,13 @@ As a team, we are proud of how the final rover turned out. It came out looking s
 We learned a lot from working together as a team. We began by using a divide-and-conquer approach; initially, we gave each one of us ownership over some of the inputs/outputs and then met together to combine them. One struggle this led to during integration was pin mapping: unfortunately, some components required the same pins, and required modifying our code. If we were to repeat this project, it would have helped to sit down together at the beginning and assign pins before building the individual parts. Another obstacle that we did not predict was that some parts arrived late, which delayed integration until later than anticipated.
 
 Some next steps would be to transition from a breadboard to either a protoboard or PCB so that the wiring is more secure—given that our wires disconnected on numerous occasions and were troublesome to reconnect every time. Another improvement we could make is to move away from using Wi-Fi to control the rover. Instead, we would like to explore other communication methods when Wi-Fi is unavailable. Some options include Bluetooth, or cellular connectivity. We would need to compare their range and ability to carry the rover’s live telemetry. Lastly, we could work on improving the detection thresholds to reduce the number of false positives.
+
+### 5. External library
+
+UART: uart.h & uart.c
+
+We utilize this library to configure basic UART parameters(configuring baud rate and enabling TX/RX and UBRR0 registers). To support non-blocking communication and custom packet parsing with the ESP32 Wi-Fi bridge, we wrote custom read and write routines directly inside newmain.c
+
+LCD: ST7735.h & ST7735.c
+
+This is a library we used in Lab 4. This driver initiates the ATmega328PB SPI interface (SPCR0, SPSR0) to transmit display commands and 16-bit RGB565 pixel data to the ST7735 LCD controller. We removed timer 0 setting in this file and tied LCD LITE pin to 5V directly.
