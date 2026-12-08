@@ -294,24 +294,107 @@ Link for demo video:
 Presentation Slides
 [ESE 5190 MVP T27.pdf](https://github.com/user-attachments/files/35369985/ESE.5190.MVP.T27.pdf)
 
-## Final Report
 
-Don't forget to make the GitHub pages public website!
-If you’ve never made a GitHub pages website before, you can follow this webpage (though, substitute your final project repository for the GitHub username one in the quickstart guide):  [https://docs.github.com/en/pages/quickstart](https://docs.github.com/en/pages/quickstart)
+## Final Report
 
 ### 1. Video
 
+[https://drive.google.com/file/d/1l7yP7jGt2GlPu9iO4Vb3KVa1wCwDXmPs/view](https://drive.google.com/file/d/1l7yP7jGt2GlPu9iO4Vb3KVa1wCwDXmPs/view)
+
 ### 2. Images
+
+Final assembled rover from four angles, followed by an earlier integration-stage view of its electronics.
+
+[![Front view of the final rover with ultrasonic sensor, microphone, thermal camera, and LCD](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Final_Front.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Final_Front.jpg)
+Final rover · front
+
+[![Rear view of the final rover with power bank and four wheels](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Final_Back.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Final_Back.jpg)
+Final rover · back
+
+[![Left side of the final rover showing the chassis, wiring, wheels, and power bank](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Final_Left.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Final_Left.jpg)
+Final rover · left
+
+[![Right side of the final rover showing the electronics and chassis](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Final_Right.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Final_Right.jpg)
+Final rover · right
+
+[![Earlier prototype with exposed wiring and controller boards](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/MVP_Closeup.jpeg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/MVP_Closeup.jpeg)
+Earlier prototype · electronics
+
+The final photographs show the externally visible components; the prototype close-up shows the wiring before final assembly. An interior photo of the finished assembly would document its final wiring more clearly.
+
 
 ### 3. Results
 
 #### 3.1 Software Requirements Specification (SRS) Results
 
+#### SRS-01 Rover control
+
+**Target:** Respond to forward, backward, left, right, and stop within 1 s (test plan: within 500 ms). The final presentation reports that the rover follows the browser joystick; the [MVP drive video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/HRS02%26SRS01.MOV) shows motor commands and direction changes. No command-to-motion timing measurement is saved.
+
+#### SRS-02 Obstacle safety
+
+**Target:** Read the ultrasonic sensor at least every 200 ms; the proposal also calls for stopping before an obstacle. The final presentation reports live dashboard updates and says the rover stops within **10 cm** of a wall. The [MVP firmware](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/Code/newmain.c) sets a 10 cm *display-warning* threshold, but that branch does not itself show a motor stop. The [ultrasonic test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_02_HRS_03.mov) and [test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Ultrasonic_Test.jpg) show distance telemetry near a ruler; one frame displays  **30 cm** . Neither sampling interval nor stopping distance is independently measured here.
+
+[![Ultrasonic range test with ruler and phone dashboard showing 30 cm](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Ultrasonic_Test.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Ultrasonic_Test.jpg)
+
+#### SRS-03 Thermal detection
+
+**Target:** Read the 8×8 array at least twice per second and detect a warm object within 500 ms. The final presentation reports a hot region appearing when a hand was held in front of the sensor; the [thermal test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_03_HRS_04.MOV) and [test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Thermal_Test.jpg) show the heat map. Frame rate, detection latency, and temperature threshold are not recorded here.
+
+[![Warm hand near the rover and a red thermal pattern on the phone heat map](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Thermal_Test.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Thermal_Test.jpg)
+
+#### SRS-04 Sound detection
+
+**Target:** Sample the microphone at least 100 times per second and trigger above a selected amplitude threshold. Timer1 in the [integration firmware](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/Intergration/newmain.c) is configured to trigger the 8-bit ADC at approximately  **11 kHz** ; this is a configured rate, not a measured detection rate. The final presentation reports that only loud sounds triggered during a quiet/loud test. The [audio test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) and [test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg) show the dashboard waveform, but no quiet/loud ADC values or trigger threshold are saved.
+
+[![Microphone module next to phone dashboard displaying an audio waveform](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg)
+
+#### SRS-05 Status display
+
+**Target:** Update the LCD within 1 s of a state change and show a detection alert (test plan: within 500 ms). The MVP requirement and [MVP LCD code](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/Code/newmain.c) say  **PERSON FOUND** ; the team reports that the final display used  **OBJECT DETECTED** . The final presentation reports boot, status, obstacle, and alert screens. The [MVP demo video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/MVP_DEMO_ANNO.mp4) provides context, but no timed transition or clearly labeled final alert capture is saved.
+
+**Still needed for quantitative SRS validation:** Time five commands from receipt to motion; log ultrasonic timestamps and the distance at which the rover stops; timestamp a warm-object detection and LCD alert; record quiet/loud microphone samples with the chosen threshold. Report measured values alongside the targets above rather than treating the planned test as proof.
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
-                                                                                                                      |
+#### HRS-01 Motor PWM
+
+**Measured:** The three [oscilloscope captures](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/#pwm-evidence) display  **31.64%** ,  **62.89%** , and **90.23%** duty cycle (OCR settings 80, 160, and 230). This supports the planned approximately 30%–90% PWM operating range.
+
+#### HRS-02 Drive system
+
+**Target:** Four motors, in left and right pairs, each supporting forward and reverse for at least 3 s. The final presentation reports both sides ran in both directions, with two motor drivers for the four wheels. The [drive test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/HRS02%26SRS01.MOV) is labeled HRS-02/SRS-01; the [final rover photos](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/#images) show four wheels. No per-motor duration or rotation log is saved.
+
+#### HRS-03 Distance sensing
+
+**Target:** Read 10–100 cm with error no greater than 5 cm at 10, 20, 50, and 100 cm. The final presentation says the team placed an object at all four distances and checked readings against a ruler. The [ultrasonic test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Ultrasonic_Test.jpg) displays 30 cm; a [second test frame](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/IMG_4787.png) displays 11 cm. Without a recorded table of reference and sensor values, the ≤5 cm error cannot be calculated from these stills.
+
+#### HRS-04 Thermal array
+
+**Target:** Read all 64 pixels at least twice per second and observe a warm-object change within 500 ms. The final presentation reports that the full 64-pixel heat map streamed. The [thermal test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Thermal_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_03_HRS_04.MOV) show the map, but no timestamped 64-value log or update-rate measurement.
+
+#### HRS-05 Audio input
+
+**Target:** At least a 20% ADC-amplitude increase between quiet and clap/voice conditions. The final presentation reports a clear amplitude jump; the [microphone test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) show a waveform, but not the two numeric amplitudes needed to calculate that increase.
+
+[![Oscilloscope measurement at OCR 80 showing 31.64 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_80.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_80.jpg)
+OCR 80 · 31.64% duty
+
+[![Oscilloscope measurement at OCR 160 showing 62.89 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_160.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_160.jpg)
+OCR 160 · 62.89% duty
+
+[![Oscilloscope measurement at OCR 230 showing 90.23 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)
+OCR 230 · 90.23% duty
+
+**Still needed for quantitative HRS validation:** Record four reference distances and sensor readings, calculate each absolute error; timestamp consecutive thermal frames; measure quiet and clap/voice ADC peak-to-peak amplitudes and compute their percentage change. The three PWM captures are three settings for **one** hardware requirement, not three independently validated HRS requirements.
+
+**Suggested follow-up (not measured results):** The team identified fixed detection thresholds as a source of possible false alarms in warm or noisy surroundings. Measure braking distance before choosing a safe stop threshold; calibrate thermal detection to the ambient background and sound detection to quiet-room ADC amplitude. Record those settings and the resulting measurements in the final report.
+
 
 ### 4. Conclusion
 
-## References
+As a team, we are proud of how the final rover turned out. It came out looking similar to our initial prototype, both in terms of aesthetics and functionality. We did not need to make any sacrifices for our final product! We are also proud of the interface we built for controlling the rover. It is intuitive to use and presents all of our sensor data without appearing too noisy.
+
+We learned a lot from working together as a team. We began by using a divide-and-conquer approach; initially, we gave each one of us ownership over some of the inputs/outputs and then met together to combine them. One struggle this led to during integration was pin mapping: unfortunately, some components required the same pins, and required modifying our code. If we were to repeat this project, it would have helped to sit down together at the beginning and assign pins before building the individual parts. Another obstacle that we did not predict was that some parts arrived late, which delayed integration until later than anticipated.
+
+Some next steps would be to transition from a breadboard to either a protoboard or PCB so that the wiring is more secure—given that our wires disconnected on numerous occasions and were troublesome to reconnect every time. Another improvement we could make is to move away from using Wi-Fi to control the rover. Instead, we would like to explore other communication methods when Wi-Fi is unavailable. Some options include Bluetooth, or cellular connectivity. We would need to compare their range and ability to carry the rover’s live telemetry. Lastly, we could work on improving the detection thresholds to reduce the number of false positives.
