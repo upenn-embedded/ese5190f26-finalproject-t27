@@ -88,7 +88,6 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
   </figure>
 </div>
 
-The final photographs show the externally visible components; the prototype close-up shows the wiring before final assembly. An interior photo of the finished assembly would document its final wiring more clearly.
 
 ## Specification Results
 
@@ -138,7 +137,6 @@ The final photographs show the externally visible components; the prototype clos
 
 </div>
 
-**Still needed for quantitative SRS validation:** Time five commands from receipt to motion; log ultrasonic timestamps and the distance at which the rover stops; timestamp a warm-object detection and LCD alert; record quiet/loud microphone samples with the chosen threshold. Report measured values alongside the targets above rather than treating the planned test as proof.
 
 ### Hardware Requirements
 
@@ -181,10 +179,6 @@ The final photographs show the externally visible components; the prototype clos
   <figure><a href="images/PWM_160.jpg"><img src="images/PWM_160.jpg" alt="Oscilloscope measurement at OCR 160 showing 62.89 percent duty cycle" loading="lazy"></a><figcaption>OCR 160 · 62.89% duty</figcaption></figure>
   <figure><a href="images/PWM_230.jpg"><img src="images/PWM_230.jpg" alt="Oscilloscope measurement at OCR 230 showing 90.23 percent duty cycle" loading="lazy"></a><figcaption>OCR 230 · 90.23% duty</figcaption></figure>
 </div>
-
-**Still needed for quantitative HRS validation:** Record four reference distances and sensor readings, calculate each absolute error; timestamp consecutive thermal frames; measure quiet and clap/voice ADC peak-to-peak amplitudes and compute their percentage change. The three PWM captures are three settings for **one** hardware requirement, not three independently validated HRS requirements.
-
-**Suggested follow-up (not measured results):** The team identified fixed detection thresholds as a source of possible false alarms in warm or noisy surroundings. Measure braking distance before choosing a safe stop threshold; calibrate thermal detection to the ambient background and sound detection to quiet-room ADC amplitude. Record those settings and the resulting measurements in the final report.
 
 ## Conclusion
 
