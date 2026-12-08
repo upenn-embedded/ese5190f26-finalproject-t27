@@ -357,6 +357,15 @@ The final photographs show the externally visible components; the prototype clos
 
 **Measured:** The three [oscilloscope captures](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/#pwm-evidence) display  **31.64%** ,  **62.89%** , and **90.23%** duty cycle (OCR settings 80, 160, and 230). This supports the planned approximately 30%–90% PWM operating range.
 
+[![Oscilloscope measurement at OCR 80 showing 31.64 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_80.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_80.jpg)
+OCR 80 · 31.64% duty
+
+[![Oscilloscope measurement at OCR 160 showing 62.89 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_160.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_160.jpg)
+OCR 160 · 62.89% duty
+
+[![Oscilloscope measurement at OCR 230 showing 90.23 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)
+OCR 230 · 90.23% duty
+
 #### HRS-02 Drive system
 
 **Target:** Four motors, in left and right pairs, each supporting forward and reverse for at least 3 s. The final presentation reports both sides ran in both directions, with two motor drivers for the four wheels. The [drive test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/HRS02%26SRS01.MOV) is labeled HRS-02/SRS-01; the [final rover photos](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/#images) show four wheels.
@@ -380,14 +389,6 @@ The final photographs show the externally visible components; the prototype clos
 <img width="960" height="1342" alt="HRS05" src="https://github.com/user-attachments/assets/5ef79e48-3c4b-46f1-bc4c-6f8f5c17c544" />
 
 
-[![Oscilloscope measurement at OCR 80 showing 31.64 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_80.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_80.jpg)
-OCR 80 · 31.64% duty
-
-[![Oscilloscope measurement at OCR 160 showing 62.89 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_160.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_160.jpg)
-OCR 160 · 62.89% duty
-
-[![Oscilloscope measurement at OCR 230 showing 90.23 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)
-OCR 230 · 90.23% duty
 
 ### 4. Conclusion
 
