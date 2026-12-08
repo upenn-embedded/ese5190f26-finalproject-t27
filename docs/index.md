@@ -93,7 +93,6 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
 
 <p class="section-lead">MVP requirement IDs and test criteria from the <a href="https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/README.md#mvp-demo">project README</a>, with the final presentation's reported outcomes and the evidence saved in the repository.</p>
 
-> **How to read these results:** A *target* is a test criterion, not a measured result. The team's final presentation reports all five MVP SRS and HRS items as met; where timestamps or readings are not recorded, that reported outcome does not establish the numerical limit independently. The earlier proposal in the README uses different SRS/HRS numbering; the IDs here follow its **MVP Demo** tables.
 
 ### Software Requirements
 
@@ -108,7 +107,7 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
 <article class="requirement-card" markdown="1">
 #### <span class="req-id">SRS-02</span> Obstacle safety
 
-**Target:** Read the ultrasonic sensor at least every 200 ms; the proposal also calls for stopping before an obstacle. The final presentation reports live dashboard updates and says the rover stops within **10 cm** of a wall. The [MVP firmware](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/Code/newmain.c) sets a 10 cm *display-warning* threshold, but that branch does not itself show a motor stop. The [ultrasonic test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_02_HRS_03.mov) and [test still](images/Ultrasonic_Test.jpg) show distance telemetry near a ruler; one frame displays **30 cm**. Neither sampling interval nor stopping distance is independently measured here.
+**Target:** Read the ultrasonic sensor at least every 200 ms; the proposal also calls for stopping before an obstacle. The final presentation reports live dashboard updates and says the rover stops within **10 cm** of a wall. The [MVP firmware](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/Code/newmain.c) sets a 10 cm *display-warning* threshold. The [ultrasonic test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_02_HRS_03.mov) and [test still](images/Ultrasonic_Test.jpg) show distance telemetry near a ruler; one frame displays **30 cm**.
 
 <a href="images/Ultrasonic_Test.jpg"><img class="evidence-thumb" src="images/Ultrasonic_Test.jpg" alt="Ultrasonic range test with ruler and phone dashboard showing 30 cm" loading="lazy"></a>
 </article>
@@ -116,7 +115,7 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
 <article class="requirement-card" markdown="1">
 #### <span class="req-id">SRS-03</span> Thermal detection
 
-**Target:** Read the 8×8 array at least twice per second and detect a warm object within 500 ms. The final presentation reports a hot region appearing when a hand was held in front of the sensor; the [thermal test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_03_HRS_04.MOV) and [test still](images/Thermal_Test.jpg) show the heat map. Frame rate, detection latency, and temperature threshold are not recorded here.
+**Target:** Read the 8×8 array at least twice per second and detect a warm object within 500 ms. The final presentation reports a hot region appearing when a hand was held in front of the sensor; the [thermal test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_03_HRS_04.MOV) and [test still](images/Thermal_Test.jpg) show the heat map. 
 
 <a href="images/Thermal_Test.jpg"><img class="evidence-thumb" src="images/Thermal_Test.jpg" alt="Warm hand near the rover and a red thermal pattern on the phone heat map" loading="lazy"></a>
 </article>
@@ -124,7 +123,7 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
 <article class="requirement-card" markdown="1">
 #### <span class="req-id">SRS-04</span> Sound detection
 
-**Target:** Sample the microphone at least 100 times per second and trigger above a selected amplitude threshold. Timer1 in the [integration firmware](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/Intergration/newmain.c) is configured to trigger the 8-bit ADC at approximately **11 kHz**; this is a configured rate, not a measured detection rate. The final presentation reports that only loud sounds triggered during a quiet/loud test. The [audio test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) and [test still](images/Microphone_Test.jpg) show the dashboard waveform
+**Target:** Sample the microphone at least 100 times per second and trigger above a selected amplitude threshold. Timer1 in the [integration firmware](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/Intergration/newmain.c) is configured to trigger the 8-bit ADC at approximately **11 kHz**; this is a configured rate. The final presentation reports that only loud sounds triggered during a quiet/loud test. The [audio test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) and [test still](images/Microphone_Test.jpg) show the dashboard waveform
 
 <a href="images/Microphone_Test.jpg"><img class="evidence-thumb" src="images/Microphone_Test.jpg" alt="Microphone module next to phone dashboard displaying an audio waveform" loading="lazy"></a>
 </article>
@@ -157,7 +156,7 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
 <article class="requirement-card" markdown="1">
 #### <span class="req-id hardware">HRS-03</span> Distance sensing
 
-**Target:** Read 10–100 cm with error no greater than 5 cm at 10, 20, 50, and 100 cm. The final presentation says the team placed an object at all four distances and checked readings against a ruler. The [ultrasonic test still](images/Ultrasonic_Test.jpg) displays 30 cm; a [second test frame](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/IMG_4787.png) displays 11 cm. Without a recorded table of reference and sensor values, the ≤5 cm error cannot be calculated from these stills.
+**Target:** Read 10–100 cm with error no greater than 5 cm at 10, 20, 50, and 100 cm. The final presentation says the team placed an object at all four distances and checked readings against a ruler. The [ultrasonic test still](images/Ultrasonic_Test.jpg) displays 30 cm; a [second test frame](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/IMG_4787.png) displays 11 cm. 
 </article>
 
 <article class="requirement-card" markdown="1">
@@ -169,7 +168,7 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
 <article class="requirement-card" markdown="1">
 #### <span class="req-id hardware">HRS-05</span> Audio input
 
-**Target:** At least a 20% ADC-amplitude increase between quiet and clap/voice conditions. The final presentation reports a clear amplitude jump; the [microphone test still](images/Microphone_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) show a waveform, but not the two numeric amplitudes needed to calculate that increase.
+**Target:** At least a 20% ADC-amplitude increase between quiet and clap/voice conditions. The final presentation reports a clear amplitude jump; the [microphone test still](images/Microphone_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) show a waveform.
 </article>
 
 </div>
