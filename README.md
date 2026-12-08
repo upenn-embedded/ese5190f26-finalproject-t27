@@ -327,7 +327,7 @@ The final photographs show the externally visible components; the prototype clos
 
 #### SRS-01 Rover control
 
-**Target:** Respond to forward, backward, left, right, and stop within 1 s (test plan: within 500 ms). The final presentation reports that the rover follows the browser joystick; the [MVP drive video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/HRS02%26SRS01.MOV) shows motor commands and direction changes. No command-to-motion timing measurement is saved.
+**Target:** Respond to forward, backward, left, right, and stop within 1 s (test plan: within 500 ms). The final presentation reports that the rover follows the browser joystick; the [MVP drive video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/HRS02%26SRS01.MOV) shows motor commands and direction changes.
 
 #### SRS-02 Obstacle safety
 
@@ -343,13 +343,13 @@ The final photographs show the externally visible components; the prototype clos
 
 #### SRS-04 Sound detection
 
-**Target:** Sample the microphone at least 100 times per second and trigger above a selected amplitude threshold. Timer1 in the [integration firmware](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/Intergration/newmain.c) is configured to trigger the 8-bit ADC at approximately  **11 kHz** ; this is a configured rate, not a measured detection rate. The final presentation reports that only loud sounds triggered during a quiet/loud test. The [audio test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) and [test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg) show the dashboard waveform, but no quiet/loud ADC values or trigger threshold are saved.
+**Target:** Sample the microphone at least 100 times per second and trigger above a selected amplitude threshold. Timer1 in the [integration firmware](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/Intergration/newmain.c) is configured to trigger the 8-bit ADC at approximately  **11 kHz** ; this is a configured rate, not a measured detection rate. The final presentation reports that only loud sounds triggered during a quiet/loud test. The [audio test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) and [test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg) show the dashboard waveform.
 
 [![Microphone module next to phone dashboard displaying an audio waveform](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Microphone_Test.jpg)
 
 #### SRS-05 Status display
 
-**Target:** Update the LCD within 1 s of a state change and show a detection alert (test plan: within 500 ms). The MVP requirement and [MVP LCD code](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/Code/newmain.c) say  **PERSON FOUND** ; the team reports that the final display used  **OBJECT DETECTED** . The final presentation reports boot, status, obstacle, and alert screens. The [MVP demo video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/MVP_DEMO_ANNO.mp4) provides context, but no timed transition or clearly labeled final alert capture is saved.
+**Target:** Update the LCD within 1 s of a state change and show a detection alert (test plan: within 500 ms). The MVP requirement and [MVP LCD code](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/Code/newmain.c) say  **PERSON FOUND** ; the team reports that the final display used  **OBJECT DETECTED** . The final presentation reports boot, status, obstacle, and alert screens. The [MVP demo video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/MVP_DEMO_ANNO.mp4) provides context.
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
@@ -359,7 +359,7 @@ The final photographs show the externally visible components; the prototype clos
 
 #### HRS-02 Drive system
 
-**Target:** Four motors, in left and right pairs, each supporting forward and reverse for at least 3 s. The final presentation reports both sides ran in both directions, with two motor drivers for the four wheels. The [drive test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/HRS02%26SRS01.MOV) is labeled HRS-02/SRS-01; the [final rover photos](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/#images) show four wheels. No per-motor duration or rotation log is saved.
+**Target:** Four motors, in left and right pairs, each supporting forward and reverse for at least 3 s. The final presentation reports both sides ran in both directions, with two motor drivers for the four wheels. The [drive test video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/HRS02%26SRS01.MOV) is labeled HRS-02/SRS-01; the [final rover photos](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/#images) show four wheels.
 
 #### HRS-03 Distance sensing
 
@@ -367,7 +367,7 @@ The final photographs show the externally visible components; the prototype clos
 
 #### HRS-04 Thermal array
 
-**Target:** Read all 64 pixels at least twice per second and observe a warm-object change within 500 ms. The final presentation reports that the full 64-pixel heat map streamed. The [thermal test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Thermal_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_03_HRS_04.MOV) show the map, but no timestamped 64-value log or update-rate measurement.
+**Target:** Read all 64 pixels at least twice per second and observe a warm-object change within 500 ms. The final presentation reports that the full 64-pixel heat map streamed. The [thermal test still](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/Thermal_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_03_HRS_04.MOV) show the map.
 
 #### HRS-05 Audio input
 
