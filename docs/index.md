@@ -156,7 +156,9 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
 <article class="requirement-card" markdown="1">
 #### <span class="req-id hardware">HRS-03</span> Distance sensing
 
-**Target:** Read 10–100 cm with error no greater than 5 cm at 10, 20, 50, and 100 cm. The final presentation says the team placed an object at all four distances and checked readings against a ruler. The [ultrasonic test still](images/Ultrasonic_Test.jpg) displays 30 cm; a [second test frame](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/IMG_4787.png) displays 11 cm. 
+**Target:** Read 10–100 cm with error no greater than 5 cm at 10, 20, 50, and 100 cm. The [ultrasonic test still](images/Ultrasonic_Test.jpg) displays 30 cm; a [second test frame](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/IMG_4787.png) displays 11 cm. The image below shows this as well.
+<img width="666" height="1020" alt="HRS03" src="https://github.com/user-attachments/assets/9428f012-a83b-4dbd-a454-4d2d3e9ddcb2" />
+
 </article>
 
 <article class="requirement-card" markdown="1">
@@ -168,7 +170,9 @@ The final presentation describes a single **5 V, 2 A portable charger** powering
 <article class="requirement-card" markdown="1">
 #### <span class="req-id hardware">HRS-05</span> Audio input
 
-**Target:** At least a 20% ADC-amplitude increase between quiet and clap/voice conditions. The final presentation reports a clear amplitude jump; the [microphone test still](images/Microphone_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) show a waveform.
+**Target:** At least a 20% ADC-amplitude increase between quiet and clap/voice conditions. The final presentation reports a clear amplitude jump; the [microphone test still](images/Microphone_Test.jpg) and [video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/SRS_04_HRS_05.MOV) show a waveform. The image below also show the greater than 20% amplitude increase.
+<img width="960" height="1342" alt="HRS05" src="https://github.com/user-attachments/assets/b780af2e-2522-4f13-b21c-51e548eb091a" />
+
 </article>
 
 </div>
