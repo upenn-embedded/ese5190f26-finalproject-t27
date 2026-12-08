@@ -353,7 +353,6 @@ The final photographs show the externally visible components; the prototype clos
 
 **Target:** Update the LCD within 1 s of a state change and show a detection alert (test plan: within 500 ms). The MVP requirement and [MVP LCD code](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/Code/newmain.c) say  **PERSON FOUND** ; the team reports that the final display used  **OBJECT DETECTED** . The final presentation reports boot, status, obstacle, and alert screens. The [MVP demo video](https://github.com/upenn-embedded/ese5190f26-finalproject-t27/blob/main/MVP/MVP_DEMO_ANNO.mp4) provides context, but no timed transition or clearly labeled final alert capture is saved.
 
-**Still needed for quantitative SRS validation:** Time five commands from receipt to motion; log ultrasonic timestamps and the distance at which the rover stops; timestamp a warm-object detection and LCD alert; record quiet/loud microphone samples with the chosen threshold. Report measured values alongside the targets above rather than treating the planned test as proof.
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
@@ -385,10 +384,6 @@ OCR 160 · 62.89% duty
 
 [![Oscilloscope measurement at OCR 230 showing 90.23 percent duty cycle](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)](https://upenn-embedded.github.io/ese5190f26-finalproject-t27/images/PWM_230.jpg)
 OCR 230 · 90.23% duty
-
-**Still needed for quantitative HRS validation:** Record four reference distances and sensor readings, calculate each absolute error; timestamp consecutive thermal frames; measure quiet and clap/voice ADC peak-to-peak amplitudes and compute their percentage change. The three PWM captures are three settings for **one** hardware requirement, not three independently validated HRS requirements.
-
-**Suggested follow-up (not measured results):** The team identified fixed detection thresholds as a source of possible false alarms in warm or noisy surroundings. Measure braking distance before choosing a safe stop threshold; calibrate thermal detection to the ambient background and sound detection to quiet-room ADC amplitude. Record those settings and the resulting measurements in the final report.
 
 
 ### 4. Conclusion
